@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Secret scan on save",
+      "description": "After any file is saved, fail if new lines look like a real credential (API keys, tokens, private keys). Matches are never printed. Silence a deliberate fake with 'airlock:allow-secret <reason>' on the line or the line above.",
+      "trigger": "PostFileSave",
+      "timeout": 30,
+      "action": { "type": "command", "command": "python3 scripts/kiro-secret-scan.py" }
+    },
+    {
+      "name": "Block npm and npx on the host",
+      "description": "Before a shell command runs, block npm/npx as the command word (pnpm-only rule in .kiro/steering/tech.md). 'airlock run -- npm ...' and mentions of npm in arguments or quoted text are allowed. If the guard itself fails, the command is let through.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "timeout": 10,
+      "action": { "type": "command", "command": "python3 scripts/kiro-pnpm-guard.py" }
+    }
+  ]
+}

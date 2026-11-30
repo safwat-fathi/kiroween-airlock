@@ -45,6 +45,9 @@ Every change under `internal/` and `cmd/` must keep these rules. If a change wou
 - Symlink targets must be relative. `..` is allowed only inside a package-output tree and must stay inside the
   outermost one. A rename re-checks the whole subtree and re-validates link targets (`renameTreeSafe`).
 - `Link` and `Mknod` return `EPERM`.
+- A save hook flags new `os.*`, `filepath.EvalSymlinks/Walk/WalkDir` and bare `O_NOFOLLOW` uses outside
+  `internal/capfs`. If a path is genuinely outside the project (config, state, assets, cache), mark that line
+  `// airlock:allow-host-fs <reason>`. Never mark a path under the project directory.
 
 ## Canaries
 
@@ -63,6 +66,8 @@ Every change under `internal/` and `cmd/` must keep these rules. If a change wou
 - `/pkg/*` allows GET and HEAD only. Registries get no CONNECT or plain HTTP while the package proxy is on.
   Never allowlist `github.com`.
 - MCP: only messages the gateway built leave the host. Tool names match the allowlist exactly. Arguments are never logged.
+- A save hook scans new lines for API keys, tokens and private keys. A deliberate fake in a test fixture is marked
+  `airlock:allow-secret <reason>`. A real key is removed and rotated.
 
 ## Output sanitization
 

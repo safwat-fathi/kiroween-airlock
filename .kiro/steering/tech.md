@@ -40,6 +40,8 @@ Do not add a Go module or tool without asking. Prefer the standard library.
 Use `pnpm` for every host-side Node task: staging agents, generating lockfiles, fixtures. Never run or suggest `npm`
 or `npx` on the host. Use `pnpm dlx` where `npx` would be used. Agent and fixture installs use
 `--frozen-lockfile --ignore-scripts`. (The guest image ships `npm` only because airlock sandboxes npm installs.)
+A `PreToolUse` hook blocks shell commands that run `npm` or `npx`. To run them inside the sandbox, use
+`airlock run -- npm ...`.
 
 ## Commands
 
@@ -54,6 +56,8 @@ or `npx` on the host. Use `pnpm dlx` where `npx` would be used. Agent and fixtur
 | Vet guest code as Linux      | `GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go vet ./cmd/airlock-init ./internal/proto`           |
 | Format check                 | `gofmt -l cmd internal` prints nothing                                                       |
 | Go check (same as the hook)  | `sh scripts/kiro-go-check.sh`                                                                |
+| Other hook checks, by hand   | `python3 scripts/kiro-layering-check.py`, `python3 scripts/kiro-confinement-check.py`, `python3 scripts/kiro-secret-scan.py`, `sh scripts/kiro-scoped-tests.sh` (run from the project root) |
+| Hook script tests            | `python3 -B -m unittest discover -s scripts -p 'test_*.py'` (needs `go` and `git`)           |
 | Guest image                  | `make rootfs`, then `make initramfs`                                                         |
 | Install                      | `make install` (re-signs the copied binary)                                                  |
 | End to end in real VMs       | `make e2e` (`SKIP_NET=1` skips network sections)                                             |

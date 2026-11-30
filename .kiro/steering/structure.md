@@ -29,6 +29,8 @@ Rules:
 - `cmd/airlock` builds VMs through a `newMachine` variable so session logic is tested against a fake `vm.Machine`.
 - Platform files: `_darwin.go` for Virtualization.framework, `//go:build linux` for guest-only code. Pure guest
   helpers (`helpers.go`, `seed.go`, `clone.go`) carry no build tag so they are unit-tested on macOS.
+- `scripts/kiro-layering-check.py` keeps its own copy of the table above. When a package is added or its allowed
+  imports change, update both in the same change.
 
 ## Build order
 
@@ -65,7 +67,8 @@ image/                  guest image pipeline (host-only)
   test_alpine.py  test_build_rootfs.py
   pins/                 PINS, alpine-keys/*.pub, agent/ and opencode/ (package.json, pnpm-workspace.yaml, pnpm-lock.yaml)
   cache/                git-ignored output: init, Image, initramfs.gz, rootfs.img, dl/
-scripts/                e2e and attack harnesses; kiro-go-check.sh (the Go check hook)
+scripts/                e2e and attack harnesses; Kiro hook scripts (kiro-*.sh, kiro-*.py, kiro_changed.py) and test_kiro_hooks.py
+.kiro/                  steering/ (standing rules), hooks/ (go-on-save, repo-guards, on-stop), specs/ (per component, as built)
 testdata/attacks/       malicious pnpm, pip, composer fixtures
 testdata/bench/         offline benchmark fixture
 examples/               example permits

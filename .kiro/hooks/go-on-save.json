@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Go format and vet on save",
+      "description": "After a .go file is saved, report gofmt drift and go vet findings for the host build and the Linux guest build.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.go$",
+      "timeout": 180,
+      "action": { "type": "command", "command": "sh scripts/kiro-go-check.sh" }
+    },
+    {
+      "name": "Go layering check on save",
+      "description": "After a .go file is saved, fail if a package imports something its layer does not allow (rules in .kiro/steering/structure.md).",
+      "trigger": "PostFileSave",
+      "matcher": "\\.go$",
+      "timeout": 120,
+      "action": { "type": "command", "command": "python3 scripts/kiro-layering-check.py" }
+    },
+    {
+      "name": "Host-filesystem confinement tripwire",
+      "description": "After a Go file under internal/ or cmd/airlock/ is saved, flag new os.* / filepath.* / O_NOFOLLOW uses outside internal/capfs. Silence a line with '// airlock:allow-host-fs <reason>'.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(internal/|cmd/airlock/).*\\.go$",
+      "timeout": 60,
+      "action": { "type": "command", "command": "python3 scripts/kiro-confinement-check.py" }
+    }
+  ]
+}

@@ -83,8 +83,8 @@ detection and per-file rules while the command runs (they apply at `apply`).
 | Area                                                              | State                             |
 | ----------------------------------------------------------------- | --------------------------------- |
 | Steering files in `.kiro/steering/` (product, tech, structure, security) | **Done**                   |
-| `scripts/kiro-go-check.sh` (gofmt and `go vet` check)             | **Done.** Tested in throwaway modules. It does nothing in this repo until a `go.mod` exists |
-| Kiro hook that runs the script on `.go` saves (`.kiro/hooks/`)    | **Not created yet**               |
+| `scripts/kiro-*` hook scripts and `scripts/test_kiro_hooks.py` (Go check, layering, confinement tripwire, secret scan, pnpm guard, scoped tests) | **Done.** Tested in throwaway repos and modules. Most do nothing in this repo until a `go.mod` exists |
+| Six Kiro hooks in `.kiro/hooks/` (`go-on-save.json`, `repo-guards.json`, `on-stop.json`) | **Written.** Not yet confirmed to fire inside Kiro |
 | Per-component specs (`.kiro/specs/`)                              | **Not started**                   |
 | Go packages: `policy`, `capfs`, `quota`, `audit`, `journal`, `p9fs`, `proto`, `vm`, `egress`, `gate` | **Not started** |
 | `cmd/airlock` (host CLI) and `cmd/airlock-init` (guest PID 1)     | **Not started**                   |
@@ -128,10 +128,11 @@ Virtualization.framework refuses unsigned binaries, so the binary must be re-sig
 codesign --force --entitlements vz.entitlements -s - <binary>
 ```
 
-The one command that works today runs the Go check on its own:
+The commands that work today are the hook checks and their tests:
 
 ```sh
-sh scripts/kiro-go-check.sh   # silent and exit 0 until go.mod exists
+sh scripts/kiro-go-check.sh                                 # gofmt and go vet; silent until go.mod exists
+python3 -B -m unittest discover -s scripts -p 'test_*.py'   # tests for the hook scripts (needs go and git)
 ```
 
 ## How this repo uses Kiro CLI
@@ -147,9 +148,15 @@ chat.
     only when Kiro works on files under `internal/**/*.go` or `cmd/**/*.go`.
 - **`.kiro/specs/`** is where each component gets a requirements, design and tasks spec before it is built, following
   the build order in `structure.md` (starting with `policy`). **None exist yet.**
-- **`.kiro/hooks/`** will hold a `PostFileSave` hook that runs `scripts/kiro-go-check.sh` whenever a `.go` file is
-  saved. The script reports `gofmt` drift and `go vet` findings for both the macOS build and the Linux guest build,
-  and Kiro passes any findings back to the agent. **The hook file is not created yet.**
+- **`.kiro/hooks/`** holds six hooks in three files. Each runs a script from `scripts/` and prints nothing when
+  there is nothing to report. Findings go back to the agent on stderr.
+  - `go-on-save.json`, after a `.go` file is saved: `gofmt` and `go vet` for the macOS and Linux guest builds; the
+    package layering rules from `structure.md`; and a tripwire for host filesystem calls outside `internal/capfs`.
+  - `repo-guards.json`: a scan for credentials in new lines after any save, and a block on `npm` and `npx` before a
+    shell command runs (the pnpm-only rule).
+  - `on-stop.json`: `go test -race` on the packages changed since the last commit, after each agent turn.
+
+  The scripts are tested outside Kiro. **Whether Kiro fires the hooks has not been checked yet.**
 
 ## Security rules this project holds itself to
 

@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Scoped Go tests on stop",
+      "description": "When the agent finishes a turn, run go test -race on the packages whose .go files changed since HEAD. Prints nothing when tests pass or nothing changed; failures are returned to the agent.",
+      "trigger": "Stop",
+      "timeout": 600,
+      "action": { "type": "command", "command": "sh scripts/kiro-scoped-tests.sh" }
+    }
+  ]
+}
