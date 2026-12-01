@@ -164,6 +164,46 @@ Fail closed on unknown phases, paths and journal errors. Never load policy, gues
 untrusted project directory. Sanitize all guest-derived output before printing it. Every security rule gets a test that
 fails if the rule is removed. The full list is in `.kiro/steering/security-invariants.md`.
 
+## Mutation check
+
+`scripts/kiro-mutation-check.py` shows that the security tests can fail. For every entry in the Security_Rule_Register
+it applies one mutation that removes or inverts a security rule, runs only that entry's named tests, requires at least
+one of them to fail, and restores the file. Run it from the repository root (stdlib-only Python, `go` on `PATH`):
+
+```sh
+python3 scripts/kiro-mutation-check.py   # DEVELOPER_DIR defaults to /Library/Developer/CommandLineTools
+```
+
+It first runs `go test -race -count=1 ./internal/policy ./internal/capfs` (about 2 minutes) and applies nothing if that
+fails. Each of the about 183 entries then gets at most 300 seconds, and the whole run takes about 14 minutes. The script
+edits the `.go` files of those two packages in place and verifies every one byte for byte on each exit path, including
+SIGINT and SIGTERM. After a SIGKILL or crash, the next start restores a file that matches the recorded mutation and
+refuses to touch any other changed file.
+
+It prints one line per entry, then `exit reason:` and the ids of every `UNCAUGHT`, `TIMEOUT` and `INVALID` entry. Exit
+status by reason:
+- `completed`: 0 if every entry was `CAUGHT`, 1 otherwise.
+- `baseline-suite-failed` and `register-load-failed`: 1. No mutation was applied.
+- `interrupted`: 128 plus the signal number.
+- `internal-error`: 2. A file that could not be restored also gives 2.
+
+**Registers.** They are Go tables, so they compile and `go test` checks their references:
+`internal/policy/mutation_register_test.go` (`secregEntries`, `secregExclusions`) and
+`internal/capfs/mutation_register_test.go` (`regEntries()`, `regExclusions()`). The script exports each one with
+`-run '^TestSecurityRuleRegisterExport$' -register.out=<file>`. For each entry it then runs only the named tests, with
+the names escaped by `re.escape` (fuzz targets run on their seed corpus):
+
+```sh
+go test -v -race -count=1 -run '^(TestA|TestB)$' ./internal/policy -rapid.checks=1000 -rapid.nofailfile
+```
+
+**Adding an entry.** Append it to the table of the package it protects, with a unique `ID`, the `Criteria` it covers,
+the `Tests` that catch it, the `File` (a non-test `.go` file of that package), the `Old` text (it must occur exactly
+once in `File`) and the `New` text. Check that the mutated package builds, that the named tests fail on the mutant and
+that they pass on the original. Then run `go test ./internal/<pkg> -run SecurityRuleRegister` and the command above. A
+criterion that states no security rule gets an exclusion line instead, with its number and a one-sentence reason. The
+design is decision D-48 in `.kiro/specs/policy-and-capfs/design.md`.
+
 ## License
 
 An open-source license will be added as `LICENSE` at the repo root. Until that file exists, no license is granted.

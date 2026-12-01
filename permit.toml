@@ -1,0 +1,148 @@
+# airlock default permit
+#
+# This is the policy airlock enforces when you pass no --permit and have no ~/.config/airlock/permit.toml. The
+# repository's root permit.toml is a byte-for-byte copy of internal/policy/default-permit.toml; a test fails if the
+# two differ. To change your policy, copy this file to ~/.config/airlock/permit.toml and edit the copy. A permit.toml
+# inside a project is never loaded. A project's airlock.toml can only narrow registries, providers and agents.
+#
+# Path patterns are relative to the project root and must already be in canonical form: lowercase (case-folded),
+# NFC, "/" separators, no leading "/", no "." or ".." component. "*" matches within one path component, "**"
+# matches zero or more whole components. A pattern also covers everything below the path it matches, so "vendor"
+# covers "vendor/autoload.php".
+#
+# Built in, whatever this file says: .git is never writable, .airlock is never visible, the project root itself is
+# never writable, hard links and device nodes are refused, and a permit file inside the project is write-protected.
+#
+# Rules per phase, first match wins: canary, then deny, then writable. Reads not matched by a canary or deny pattern
+# are allowed; writes are allowed only where a writable pattern covers the path.
+#
+# Credentials are references, never values: keychain:airlock-<name> (macOS Keychain) or env:AIRLOCK_<NAME>. The
+# guest never sees the real value; it gets a placeholder and the host injects the credential upstream.
+
+# Directory names that hold installed packages. Relative symlinks may use ".." only inside one of these trees.
+package_outputs = ["node_modules", "vendor"]
+
+[egress]
+# Hosts the guest may reach with raw CONNECT tunnels, in every phase. None by default: package registries and model
+# providers go through the host's HTTPS routes below instead.
+connect_hosts = []
+# Agents `airlock run` may start in agent:code.
+agents = ["claude", "opencode"]
+
+# Package registries, served to the guest as GET/HEAD-only routes under /pkg/ on 127.0.0.1:8080 and cached on the
+# host. Each route maps a guest URL prefix to an https upstream.
+
+[[egress.registries]]
+name = "npm"
+
+  [[egress.registries.routes]]
+  prefix = "/pkg/npm/"
+  upstream = "https://registry.npmjs.org/"
+
+[[egress.registries]]
+name = "pypi"
+
+  # Package index (simple and JSON APIs).
+  [[egress.registries.routes]]
+  prefix = "/pkg/pypi/"
+  upstream = "https://pypi.org/"
+
+  # Wheels and sdists.
+  [[egress.registries.routes]]
+  prefix = "/pkg/pypi-files/"
+  upstream = "https://files.pythonhosted.org/"
+
+[[egress.registries]]
+name = "packagist"
+
+  # Composer metadata.
+  [[egress.registries.routes]]
+  prefix = "/pkg/packagist/"
+  upstream = "https://repo.packagist.org/"
+
+  # Composer downloads most dist archives from GitHub. These two GitHub hosts are allowed only as GET/HEAD-only
+  # registry upstreams like these; airlock rejects any other GitHub host, and GitHub in any other position.
+  [[egress.registries.routes]]
+  prefix = "/pkg/packagist-dist/"
+  upstream = "https://codeload.github.com/"
+
+  [[egress.registries.routes]]
+  prefix = "/pkg/packagist-api/"
+  upstream = "https://api.github.com/"
+
+# Model providers. The host adds the real credential in auth_header and forwards to upstream.
+
+[[egress.providers]]
+name = "anthropic"
+prefix = "/provider/anthropic/"
+upstream = "https://api.anthropic.com/"
+auth_header = "x-api-key"
+# Stored by `airlock setup` in the macOS Keychain item airlock-anthropic.
+credential = "keychain:airlock-anthropic"
+
+# No MCP servers by default. To add one:
+#
+#   [[mcp]]
+#   name = "docs"
+#   url = "https://mcp.example.com/"
+#   tools = ["search"]
+
+[phases."pkg:install"]
+# Writes are limited to package-output trees and the manifests and lockfiles of npm, pnpm, composer and pip.
+writable = [
+  "**/node_modules",
+  "vendor",
+  "package.json",
+  "package-lock.json",
+  "npm-shrinkwrap.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "composer.json",
+  "composer.lock",
+  "requirements.txt",
+  "pyproject.toml",
+]
+# Nothing else is writable in this phase, so no deny patterns are needed. A deny pattern blocks every operation on
+# the paths it covers, reads included.
+deny = []
+# Canary paths serve a decoy ("# placeholder") and never the real file. Opening one triggers canary_action.
+canaries = [".env", "**/.env", "**/.env.*"]
+# kill: stop the VM at once and exit 137.
+canary_action = "kill"
+# Extra raw CONNECT hosts for this phase only.
+connect_hosts = []
+
+  [phases."pkg:install".limits]
+  # Bytes the guest may write to the project in one session (2 GiB). Range 0..17179869184.
+  write_budget_bytes = 2147483648
+  # Wall-clock session limit in seconds (30 minutes). Range 1..86400.
+  session_seconds = 1800
+
+[phases."agent:code"]
+# The agent may write anywhere the built-in protections and the deny list below allow.
+writable = ["**"]
+# Files that would make code run on the host later: CI configuration, editor and IDE settings, git hooks managers,
+# direnv, submodule definitions and nested git repositories ("*/**/.git" matches .git below the root only; the root
+# .git stays readable and is never writable). A deny pattern blocks every operation on the paths it covers, reads
+# included, so the agent cannot read these either.
+deny = [
+  ".github",
+  ".gitlab-ci.yml",
+  ".circleci",
+  ".vscode",
+  ".idea",
+  ".husky",
+  ".envrc",
+  ".gitmodules",
+  "*/**/.git",
+]
+canaries = [".env", "**/.env", "**/.env.*"]
+# alert: record the access in the audit log, notify you, and keep serving the decoy.
+canary_action = "alert"
+connect_hosts = []
+
+  [phases."agent:code".limits]
+  # 4 GiB. Range 0..17179869184.
+  write_budget_bytes = 4294967296
+  # 2 hours. Range 1..86400.
+  session_seconds = 7200

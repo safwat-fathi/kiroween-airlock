@@ -1,0 +1,5 @@
+go test fuzz v1
+string(".airlock/link")
+int(3)
+int(2)
+string("permit.toml")

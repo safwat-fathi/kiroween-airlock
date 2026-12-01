@@ -1,0 +1,5 @@
+go test fuzz v1
+string(".git\xef\xb8\x8f")
+int(5)
+int(1)
+string("permit.toml")

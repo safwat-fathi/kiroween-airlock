@@ -1,0 +1,58 @@
+# 2026/11/30 16:20:37.680754 [TestPropDecideTotal] [rapid] draw propdtDoc: policy.gpGenerated{Doc:[]uint8{}, Model:policy.gpDoc{PackageOutputs:[]string(nil), EgressHeader:false, ConnectHosts:[]string(nil), Agents:[]string(nil), Registries:[]policy.gpRegistry{}, Providers:[]policy.gpProvider{}, MCP:[]policy.gpMCP{}, Phases:[]policy.gpPhase(nil), LiteralStrings:false, IntStyle:0}, Features:policy.gpFeatureSet{false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false}}
+# 2026/11/30 16:20:37.680775 [TestPropDecideTotal] [rapid] draw propdtPhaseKind: 0
+# 2026/11/30 16:20:37.680777 [TestPropDecideTotal] [rapid] draw propdtValidPhase: 1
+# 2026/11/30 16:20:37.680778 [TestPropDecideTotal] [rapid] draw propdtOpKind: 0
+# 2026/11/30 16:20:37.680779 [TestPropDecideTotal] [rapid] draw propdtDefinedOp: 1
+# 2026/11/30 16:20:37.680781 [TestPropDecideTotal] [rapid] draw propdtPath: ""
+# 2026/11/30 16:20:37.680824 [TestPropDecideTotal] [rapid] draw propdtRejected: "ŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉ"
+# 2026/11/30 16:20:37.680895 [TestPropDecideTotal] default Decider: Decide(Phase 1, Op 1, "ŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉŉ" (172 bytes)) = 1, want Deny for a path the Canonicalizer rejects (Canonical rejected: true)
+# --- document ---
+# --- end ---
+# 
+v0.4.8#3173211047264920081
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0

@@ -1,0 +1,5 @@
+go test fuzz v1
+string("src/a")
+int(10)
+int(2)
+string("permit.toml")

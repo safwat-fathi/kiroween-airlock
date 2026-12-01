@@ -181,7 +181,11 @@ def go_func(body):
 
 class ConfinementTests(HookTestCase):
     SCRIPT = "kiro-confinement-check.py"
+    # internal/policy/ is scanned in full, whatever its git state.
     TARGET = "internal/policy/load.go"
+    # The rest of internal/ and cmd/airlock/ is scanned only on lines added since HEAD.
+    OTHER = "internal/audit/a.go"
+    MARKER_RULE = "airlock:allow-host-fs is not allowed in internal/policy/"
 
     FLAGGED = [
         'os.Open("a")',
@@ -207,8 +211,69 @@ class ConfinementTests(HookTestCase):
         "_ = unix.O_NOFOLLOW",
     ]
 
-    def test_outside_git_is_silent(self):
+    def test_outside_git_changed_lines_scope_is_silent(self):
+        self.write(self.OTHER, go_func('os.ReadFile("a")'))
+        self.assertClean(self.run_script(self.SCRIPT))
+
+    def test_outside_git_policy_violation_is_reported(self):
         self.write(self.TARGET, go_func('os.ReadFile("a")'))
+        proc = self.run_script(self.SCRIPT)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        self.assertIn(f"{self.TARGET}:4:", proc.stderr)
+
+    def test_committed_unchanged_policy_violation_is_reported(self):
+        self.git_repo({self.TARGET: go_func('os.ReadFile("old")')})
+        proc = self.run_script(self.SCRIPT)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        self.assertEqual(proc.stdout, "")
+        self.assertIn(f"{self.TARGET}:4:", proc.stderr)
+
+    def test_marker_in_policy_is_reported_on_its_own(self):
+        self.git_repo()
+        for body in (
+            "_ = 1 // airlock:allow-host-fs reason",
+            '_ = "airlock:allow-host-fs"',
+            "// airlock:allow-host-fs reason",
+        ):
+            with self.subTest(body=body):
+                self.write(self.TARGET, go_func(body))
+                proc = self.run_script(self.SCRIPT)
+                self.assertEqual(proc.returncode, 1, proc.stderr)
+                self.assertIn(f"{self.TARGET}:4:", proc.stderr)
+                self.assertIn(self.MARKER_RULE, proc.stderr)
+
+    def test_marker_in_policy_does_not_silence_a_flagged_line(self):
+        self.git_repo()
+        for body in (
+            'os.ReadFile("a") // airlock:allow-host-fs reason',
+            '// airlock:allow-host-fs reason\n\tos.ReadFile("a")',
+        ):
+            with self.subTest(body=body):
+                self.write(self.TARGET, go_func(body))
+                proc = self.run_script(self.SCRIPT)
+                self.assertEqual(proc.returncode, 1, proc.stderr)
+                lineno = 4 + body.count("\n")
+                self.assertIn(f"{self.TARGET}:{lineno}:", proc.stderr)
+
+    def test_clean_policy_tree_is_silent(self):
+        clean = {
+            self.TARGET: go_func("_ = 1"),
+            "internal/policy/sub/s.go": go_func('_ = "os"'),
+        }
+        with self.subTest(git=False):
+            for rel, content in clean.items():
+                self.write(rel, content)
+            self.assertClean(self.run_script(self.SCRIPT))
+        with self.subTest(git=True):
+            self.git_repo(clean)
+            self.write("internal/policy/new.go", go_func("_ = 2"))  # untracked
+            self.assertClean(self.run_script(self.SCRIPT))
+
+    def test_policy_testdata_and_ignored_dirs_are_skipped(self):
+        bad = go_func('os.ReadFile("a")')
+        self.write("internal/policy/testdata/t.go", bad)
+        self.write("internal/policy/_tmp/t.go", bad)
+        self.write("internal/policy/.hidden/t.go", bad)
         self.assertClean(self.run_script(self.SCRIPT))
 
     def test_each_pattern_is_flagged_with_its_line_number(self):
@@ -221,24 +286,25 @@ class ConfinementTests(HookTestCase):
                 self.assertIn(f"{self.TARGET}:4:", proc.stderr)
                 self.assertIn("airlock:allow-host-fs", proc.stderr)
 
-    def test_marker_on_same_line_or_line_above_silences(self):
+    def test_marker_on_same_line_or_line_above_silences_outside_policy(self):
         self.git_repo()
         for body in (
             'os.ReadFile("a") // airlock:allow-host-fs reads the user config, not the project',
             '// airlock:allow-host-fs reads the user config, not the project\n\tos.ReadFile("a")',
         ):
             with self.subTest(body=body):
-                self.write(self.TARGET, go_func(body))
+                self.write(self.OTHER, go_func(body))
                 self.assertClean(self.run_script(self.SCRIPT))
 
     def test_marker_two_lines_above_does_not_count(self):
         self.git_repo()
         self.write(
-            self.TARGET,
+            self.OTHER,
             go_func('// airlock:allow-host-fs reason\n\t_ = 1\n\tos.ReadFile("a")'),
         )
         proc = self.run_script(self.SCRIPT)
         self.assertEqual(proc.returncode, 1, proc.stderr)
+        self.assertIn(f"{self.OTHER}:6:", proc.stderr)
 
     def test_exempt_and_out_of_scope_paths_are_ignored(self):
         self.git_repo()
@@ -271,23 +337,25 @@ class ConfinementTests(HookTestCase):
         self.write(self.TARGET, go_func("// never call os.ReadFile( here\n\t_ = 1 // not os.Open( either"))
         self.assertClean(self.run_script(self.SCRIPT))
 
-    def test_only_added_lines_are_reported(self):
-        self.git_repo({self.TARGET: go_func('os.ReadFile("old")')})
-        with open(os.path.join(self.root, self.TARGET), "a", encoding="utf-8") as f:
+    def test_only_added_lines_are_reported_outside_policy(self):
+        self.git_repo({self.OTHER: go_func('os.ReadFile("old")')})
+        with open(os.path.join(self.root, self.OTHER), "a", encoding="utf-8") as f:
             f.write("\nfunc g() {}\n")
         self.assertClean(self.run_script(self.SCRIPT))  # the old violation is not re-reported
-        with open(os.path.join(self.root, self.TARGET), "a", encoding="utf-8") as f:
+        with open(os.path.join(self.root, self.OTHER), "a", encoding="utf-8") as f:
             f.write('\nfunc h() { os.Stat("new") }\n')
         proc = self.run_script(self.SCRIPT)
         self.assertEqual(proc.returncode, 1, proc.stderr)
-        with open(os.path.join(self.root, self.TARGET), encoding="utf-8") as f:
+        with open(os.path.join(self.root, self.OTHER), encoding="utf-8") as f:
             new_line = next(i for i, row in enumerate(f, 1) if 'os.Stat("new")' in row)
         self.assertEqual(new_line, 9)
-        self.assertIn(f"{self.TARGET}:{new_line}:", proc.stderr)
-        self.assertNotIn(f"{self.TARGET}:4:", proc.stderr)
+        self.assertIn(f"{self.OTHER}:{new_line}:", proc.stderr)
+        self.assertNotIn(f"{self.OTHER}:4:", proc.stderr)
 
     def test_deleted_file_is_ignored(self):
-        self.git_repo({self.TARGET: go_func('os.ReadFile("old")')})
+        bad = go_func('os.ReadFile("old")')
+        self.git_repo({self.OTHER: bad, self.TARGET: bad})
+        os.remove(os.path.join(self.root, self.OTHER))
         os.remove(os.path.join(self.root, self.TARGET))
         self.assertClean(self.run_script(self.SCRIPT))
 
