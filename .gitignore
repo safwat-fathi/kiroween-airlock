@@ -1,0 +1,18 @@
+# Build outputs and test binaries
+bin/
+build/
+*.img
+*.test
+
+# Guest image build cache and local airlock state
+image/cache/
+.airlock/
+
+# Node / Python / macOS
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local scratch/handoff notes (never ignore .kiro/ for Kiroween)
+HANDOFF.md
