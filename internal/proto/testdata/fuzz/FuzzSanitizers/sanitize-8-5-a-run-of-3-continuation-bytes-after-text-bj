@@ -1,0 +1,2 @@
+go test fuzz v1
+string("ab\x80\x81\x82cd")
