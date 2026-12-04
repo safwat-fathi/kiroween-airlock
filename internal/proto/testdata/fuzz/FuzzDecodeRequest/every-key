@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"argv\":[\"sh\",\"-c\",\"true\"],\"dir\":\"w\",\"env\":{\"K\":\"v\"},\"tty\":true,\"rows\":24,\"cols\":80,\"seed_len\":4096,\"clone\":{\"bytes\":1,\"entries\":2}}")

@@ -1,0 +1,3 @@
+go test fuzz v1
+[]byte("\x1b[?1;?7h")
+int(4)

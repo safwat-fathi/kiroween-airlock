@@ -1,0 +1,877 @@
+{
+  "pbtResults": {
+    "2.4 Write property test for frame-type classification": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132454397
+    },
+    "2.11 Write property test and fuzz target for `ReadFrame` totality": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132997392
+    },
+    "4.4 Write property test for the StreamWriter round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220376743
+    },
+    "4.5 Write property test for failed stream writes": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220376744
+    },
+    "4.6 Write property test for StreamReader round trip and truncation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220376744
+    },
+    "5.4 Write property test for `Request` round trip and key presence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220541099
+    },
+    "5.5 Write property test for encoder determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220541099
+    },
+    "5.6 Write property test and fuzz target for decoder totality": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220541099
+    },
+    "5.7 Write property test for guest content in decoder errors": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220541100
+    },
+    "7.8 Write property test for Sanitize closure": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220990779
+    },
+    "7.9 Write property test for Sanitize idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220990779
+    },
+    "7.10 Write property test for Sanitize on clean text": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220990780
+    },
+    "7.11 Write property test for Sanitize chunking safety": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220990780
+    },
+    "7.12 Write property test for invalid-byte runs": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220990780
+    },
+    "7.13 Write property test for SanitizeReview closure": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220990781
+    },
+    "7.14 Write property test for SanitizeReview idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220990781
+    },
+    "7.15 Write property test for SanitizeReview on clean text": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220990781
+    },
+    "7.16 Write property test for `OneLine`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220990781
+    },
+    "9.9 Write property test for chunking invariance": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237996822
+    },
+    "9.10 Write property test for allowed-token output": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237996822
+    },
+    "9.11 Write property test for `TermFilter` idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237996823
+    },
+    "9.12 Write property test for byte provenance": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237996823
+    },
+    "9.13 Write property test for bounded memory": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237996824
+    },
+    "9.14 Write property test for the UTF-8 judgment": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237996824
+    },
+    "9.15 Write property test for the CSI allow-list": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237996825
+    },
+    "9.16 Write property test for the private-mode grammar": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237996826
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `internal/proto/const.go` and `internal/proto/errors.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091628
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131104028
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131143967
+      }
+    ],
+    "1.2 Write `internal/proto/main_test.go`: the environment guard": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091633
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131154517
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131749290
+      }
+    ],
+    "1.3 Write `internal/proto/reach_test.go`: the coverage tracker for property tests": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091636
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131155315
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131750089
+      }
+    ],
+    "1.4 Write `internal/proto/const_test.go`: constant values": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091640
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131156375
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131750890
+      }
+    ],
+    "1.5 Write `internal/proto/purity_test.go`: the Import_Purity_Test": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091645
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131156664
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131751689
+      }
+    ],
+    "1.6 Write `internal/proto/corpus_test.go`: fuzz corpus helpers": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091648
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131157232
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131752387
+      }
+    ],
+    "2.1 Implement `internal/proto/frame.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091650
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131762333
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131896416
+      }
+    ],
+    "2.2 Write `internal/proto/gen_frame_test.go`: frame generators and spies": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091652
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131909050
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132305919
+      }
+    ],
+    "2.3 Write `internal/proto/frame_test.go`: example and `IF` tests": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091655
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132316752
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132619067
+      }
+    ],
+    "2.4 Write property test for frame-type classification": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091657
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132316759
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132619866
+      }
+    ],
+    "2.5 Write property test for frame layout": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091660
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132316766
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132620917
+      }
+    ],
+    "2.6 Write property test for payload non-retention": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091662
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132317105
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132621718
+      }
+    ],
+    "2.7 Write property test for concurrent writers": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091664
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132317764
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132622308
+      }
+    ],
+    "2.8 Write property test for oversize lengths": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091666
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132631850
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796133114809
+      }
+    ],
+    "2.9 Write property test for frame round trip": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091668
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132632907
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796133115193
+      }
+    ],
+    "2.10 Write property test for frame truncation": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091670
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132633466
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796133116001
+      }
+    ],
+    "2.11 Write property test and fuzz target for `ReadFrame` totality": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091672
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132634520
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796133116786
+      }
+    ],
+    "2.12 Write property test for payload independence": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091674
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796132635016
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796133117394
+      }
+    ],
+    "3. Checkpoint - Ensure the frame layer passes": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091675
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796133123399
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796138331911
+      }
+    ],
+    "4.1 Implement `internal/proto/stream.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091677
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796138351514
+      }
+    ],
+    "4.2 Write `internal/proto/gen_stream_test.go`: stream generators": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091679
+      }
+    ],
+    "4.3 Write `internal/proto/stream_test.go`: example and `IF` tests": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091680
+      }
+    ],
+    "4.4 Write property test for the StreamWriter round trip": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091682
+      }
+    ],
+    "4.5 Write property test for failed stream writes": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091684
+      }
+    ],
+    "4.6 Write property test for StreamReader round trip and truncation": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091686
+      }
+    ],
+    "5.1 Implement `internal/proto/request.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091688
+      },
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796138351522
+      }
+    ],
+    "5.2 Write `internal/proto/gen_request_test.go`: `Request` generators": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091689
+      }
+    ],
+    "5.3 Write `internal/proto/request_test.go`: example and `IF` tests": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091691
+      }
+    ],
+    "5.4 Write property test for `Request` round trip and key presence": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091692
+      }
+    ],
+    "5.5 Write property test for encoder determinism": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091694
+      }
+    ],
+    "5.6 Write property test and fuzz target for decoder totality": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091696
+      }
+    ],
+    "5.7 Write property test for guest content in decoder errors": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091697
+      }
+    ],
+    "6. Checkpoint - Ensure the stream and request tests pass": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091699
+      }
+    ],
+    "7.1 Implement `internal/proto/sanitize.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091701
+      }
+    ],
+    "7.2 Implement `internal/proto/sanitizereview.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091702
+      }
+    ],
+    "7.3 Implement `internal/proto/oneline.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091704
+      }
+    ],
+    "7.4 Write `internal/proto/gen_text_test.go`: text generators": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091705
+      }
+    ],
+    "7.5 Write `internal/proto/sanitize_test.go`: the `Sanitize` decision table": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091707
+      }
+    ],
+    "7.6 Write `internal/proto/sanitizereview_test.go`: the `SanitizeReview` decision table": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091708
+      }
+    ],
+    "7.7 Write `internal/proto/oneline_test.go`: the `OneLine` decision table": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091710
+      }
+    ],
+    "7.8 Write property test for Sanitize closure": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091711
+      }
+    ],
+    "7.9 Write property test for Sanitize idempotence": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091713
+      }
+    ],
+    "7.10 Write property test for Sanitize on clean text": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091715
+      }
+    ],
+    "7.11 Write property test for Sanitize chunking safety": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091716
+      }
+    ],
+    "7.12 Write property test for invalid-byte runs": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091718
+      }
+    ],
+    "7.13 Write property test for SanitizeReview closure": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091719
+      }
+    ],
+    "7.14 Write property test for SanitizeReview idempotence": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091721
+      }
+    ],
+    "7.15 Write property test for SanitizeReview on clean text": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091723
+      }
+    ],
+    "7.16 Write property test for `OneLine`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091725
+      }
+    ],
+    "7.17 Write the `FuzzSanitizers` target and its corpus": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091727
+      }
+    ],
+    "8. Checkpoint - Ensure the sanitizer tests pass": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091728
+      }
+    ],
+    "9.1 Implement the `TermFilter` state machine in `internal/proto/termfilter.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091731
+      }
+    ],
+    "9.2 Implement the CSI allow-list in `internal/proto/termfilter.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091733
+      }
+    ],
+    "9.3 Implement `internal/proto/termreset.go`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091735
+      }
+    ],
+    "9.4 Write `internal/proto/recognizer_test.go`: the independent Allowed_Token recognizer": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091736
+      }
+    ],
+    "9.5 Write `internal/proto/gen_term_test.go`: terminal byte-string generators": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091738
+      }
+    ],
+    "9.6 Write `internal/proto/termfilter_table_test.go`: ground, ESC and string decision table": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091740
+      }
+    ],
+    "9.7 Write `internal/proto/termfilter_csi_table_test.go`: CSI decision table": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091742
+      }
+    ],
+    "9.8 Write `internal/proto/termreset_test.go`: `TermReset` tests": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091744
+      }
+    ],
+    "9.9 Write property test for chunking invariance": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091746
+      }
+    ],
+    "9.10 Write property test for allowed-token output": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091748
+      }
+    ],
+    "9.11 Write property test for `TermFilter` idempotence": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091750
+      }
+    ],
+    "9.12 Write property test for byte provenance": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091751
+      }
+    ],
+    "9.13 Write property test for bounded memory": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091753
+      }
+    ],
+    "9.14 Write property test for the UTF-8 judgment": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091755
+      }
+    ],
+    "9.15 Write property test for the CSI allow-list": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091757
+      }
+    ],
+    "9.16 Write property test for the private-mode grammar": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091758
+      }
+    ],
+    "9.17 Write the `FuzzTermFilter` target and its corpus": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091760
+      }
+    ],
+    "10. Checkpoint - Ensure the TermFilter tests pass": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091762
+      }
+    ],
+    "11.1 Write `internal/proto/mutation_register_test.go`: register machinery": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091763
+      }
+    ],
+    "11.2 Add register entries for the constants, imports, frames, streams and `Request`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091764
+      }
+    ],
+    "11.3 Add register entries for the sanitizers": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091766
+      }
+    ],
+    "11.4 Add register entries for `TermFilter` and `TermReset`": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091768
+      }
+    ],
+    "11.5 Write `TestSecurityRuleRegister` for the real register": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091769
+      }
+    ],
+    "12.1 Verify the host build (darwin/arm64)": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091771
+      }
+    ],
+    "12.2 Verify the guest build (linux/arm64, no cgo)": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091772
+      }
+    ],
+    "12.3 Verify hooks, scope and neighbouring packages": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091774
+      }
+    ],
+    "12.4 Run the mutation check": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091776
+      }
+    ],
+    "13. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131091777
+      }
+    ],
+    "1. Set up the package scaffold and shared test helpers": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796131752391
+      }
+    ],
+    "2. Implement the frame layer": [
+      {
+        "executionId": "d13831d9-9a5f-4af3-80be-cd3ee1b25031",
+        "chatSessionId": "sess_e9e2805b-3374-4765-babc-52672130030e",
+        "timestamp": 1796133117401
+      }
+    ]
+  }
+}
