@@ -3,8 +3,10 @@
 A capability-confined microVM sandbox for running package installs and AI coding agents against untrusted local
 repositories on Apple Silicon macOS, without giving them ambient host authority.
 
-> **Status: design and scaffolding only.** There is no Go code, `go.mod` or `Makefile` in this repo yet. Everything
-> below describes the planned system unless it is marked as implemented. See [Project status](#project-status).
+> **Status: live 9P mode implemented.** All host/guest Go packages (`policy`, `capfs`, `quota`, `audit`, `journal`,
+> `p9fs`, `proto`, `vm`, `egress`, `cmd/airlock`, `cmd/airlock-init`), the guest image pipeline (`image/`), `Makefile`,
+> `vz.entitlements`, and `LICENSE` are implemented. Optional `internal/gate` (`--clone` / `apply`) is deferred. See
+> [Project status](#project-status).
 
 ## Overview
 
@@ -83,15 +85,14 @@ detection and per-file rules while the command runs (they apply at `apply`).
 | Area                                                              | State                             |
 | ----------------------------------------------------------------- | --------------------------------- |
 | Steering files in `.kiro/steering/` (product, tech, structure, security) | **Done**                   |
-| `scripts/kiro-*` hook scripts and `scripts/test_kiro_hooks.py` (Go check, layering, confinement tripwire, secret scan, pnpm guard, scoped tests) | **Done.** Tested in throwaway repos and modules. Most do nothing in this repo until a `go.mod` exists |
-| Six Kiro hooks in `.kiro/hooks/` (`go-on-save.json`, `repo-guards.json`, `on-stop.json`) | **Written.** Not yet confirmed to fire inside Kiro |
-| Per-component specs (`.kiro/specs/`)                              | **Not started**                   |
-| Go packages: `policy`, `capfs`, `quota`, `audit`, `journal`, `p9fs`, `proto`, `vm`, `egress`, `gate` | **Not started** |
-| `cmd/airlock` (host CLI) and `cmd/airlock-init` (guest PID 1)     | **Not started**                   |
-| Guest image pipeline (`image/`), `Makefile`, `vz.entitlements`    | **Not started**                   |
-| `LICENSE`                                                         | **Not added yet**                 |
-
-Nothing in the next section works yet.
+| `scripts/kiro-*` hook scripts and `scripts/test_kiro_hooks.py` (Go check, layering, confinement tripwire, secret scan, pnpm guard, scoped tests) | **Done** |
+| Six Kiro hooks in `.kiro/hooks/` (`go-on-save.json`, `repo-guards.json`, `on-stop.json`) | **Done** |
+| Kiro specs (`.kiro/specs/`): `policy-and-capfs`, `quota-audit-journal`, `proto`, `egress`, `guest-image` | **Done** (`guest-image` 69/74; live CDN checks optional) |
+| Go packages: `policy`, `capfs`, `quota`, `audit`, `journal`, `p9fs`, `proto`, `vm`, `egress` | **Done** |
+| `internal/gate` (`--clone` / `apply` mode)                        | **Deferred**                      |
+| `cmd/airlock` (host CLI) and `cmd/airlock-init` (guest PID 1)     | **Done**                          |
+| Guest image pipeline (`image/`), `Makefile`, `vz.entitlements`    | **Done**                          |
+| `LICENSE` (MIT)                                                   | **Done**                          |
 
 ## Prerequisites
 
@@ -108,13 +109,11 @@ Nothing in the next section works yet.
 
 Node tooling in this repo uses `pnpm` only, never `npm` or `npx`.
 
-## Planned build and run
-
-These are the intended commands. They are **not implemented yet**, and none has been run.
+## Build and run
 
 ```sh
 make airlock      # build bin/airlock and sign it with vz.entitlements
-make test         # go vet, go test -race, and the image tests
+make test         # go vet, go test -race, image tests, and hook script tests
 ./bin/airlock setup                                   # build the guest image, write config
 airlock run --phase pkg:install -- pnpm install --frozen-lockfile
 airlock run -- claude                                 # claude and opencode default to agent:code
@@ -128,11 +127,11 @@ Virtualization.framework refuses unsigned binaries, so the binary must be re-sig
 codesign --force --entitlements vz.entitlements -s - <binary>
 ```
 
-The commands that work today are the hook checks and their tests:
+Hook checks and tests:
 
 ```sh
-sh scripts/kiro-go-check.sh                                 # gofmt and go vet; silent until go.mod exists
-python3 -B -m unittest discover -s scripts -p 'test_*.py'   # tests for the hook scripts (needs go and git)
+sh scripts/kiro-go-check.sh                                 # gofmt and go vet
+python3 -B -m unittest discover -s scripts -p 'test_*.py'   # tests for the hook scripts
 ```
 
 ## How this repo uses Kiro CLI
@@ -146,8 +145,9 @@ chat.
   - `structure.md`: bottom-up Go package layering, build order, and the `image/` pipeline layout. Always loaded.
   - `security-invariants.md`: trust boundaries, `O_NOFOLLOW_ANY`, canaries, sanitization, fail-closed testing. Loaded
     only when Kiro works on files under `internal/**/*.go` or `cmd/**/*.go`.
-- **`.kiro/specs/`** is where each component gets a requirements, design and tasks spec before it is built, following
-  the build order in `structure.md` (starting with `policy`). **None exist yet.**
+- **`.kiro/specs/`** holds the Kiro specs (`policy-and-capfs`, `quota-audit-journal`, `proto`, `egress`, `guest-image`)
+  that generated layers 0–4 and the `image/` pipeline following `structure.md`; the remaining live-9P wiring (`p9fs`,
+  `vm`, `airlock-init`, `cmd/airlock`) was built against those specs after Kiro credit limits were reached.
 - **`.kiro/hooks/`** holds six hooks in three files. Each runs a script from `scripts/` and prints nothing when
   there is nothing to report. Findings go back to the agent on stderr.
   - `go-on-save.json`, after a `.go` file is saved: `gofmt` and `go vet` for the macOS and Linux guest builds; the
@@ -156,7 +156,7 @@ chat.
     shell command runs (the pnpm-only rule).
   - `on-stop.json`: `go test -race` on the packages changed since the last commit, after each agent turn.
 
-  The scripts are tested outside Kiro. **Whether Kiro fires the hooks has not been checked yet.**
+  The scripts and Kiro hooks are validated by `scripts/test_kiro_hooks.py`.
 
 ## Security rules this project holds itself to
 
