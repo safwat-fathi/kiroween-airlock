@@ -946,7 +946,7 @@ func TestHookFileShrinksAfterStat(t *testing.T) {
 // TestHookEntrySwappedAfterStat pins the Dev/Ino check of Requirement 13 criterion 2 and the failure rule of criterion
 // 8: when the entry that Stat examined is replaced before the open, the save fails, removes any Pre_Image and appends no
 // record. A different regular file of the same size is the case only the Dev/Ino check can refuse. A directory and a
-// symlink in its place are refused too.
+// symlink in its place are refused too, and a FIFO with no writer in its place is refused without blocking the open.
 func TestHookEntrySwappedAfterStat(t *testing.T) {
 	tests := []struct {
 		name string
@@ -974,6 +974,12 @@ func TestHookEntrySwappedAfterStat(t *testing.T) {
 				t.Errorf("swap: %v", err)
 			}
 		}, capfs.ErrSymlink},
+		{"a FIFO with no writer", func(t *testing.T, p string) {
+			if err := os.Remove(filepath.Join(p, "f")); err != nil {
+				t.Errorf("swap: %v", err)
+			}
+			mkfifo(t, filepath.Join(p, "f"), 0o640)
+		}, errSwapped},
 	}
 	for _, h := range hkSaveHooks {
 		for _, tc := range tests {
@@ -990,7 +996,7 @@ func TestHookEntrySwappedAfterStat(t *testing.T) {
 					swapped = snapshotTree(t, fx.Project)
 				})
 
-				err := h.call(fx.J, "f")
+				err := callWithin(t, guardTimeout, func() error { return h.call(fx.J, "f") })
 				if !errors.Is(err, tc.want) {
 					t.Fatalf("%s = %v, want an error wrapping %v", h.name, err, tc.want)
 				}

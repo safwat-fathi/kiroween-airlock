@@ -698,6 +698,12 @@ Conventions for every task:
 - Each property maps to exactly one sub-task: P1 (3.4), P2 (3.5), P3 (3.6), P4 (3.7), P5 (4.3), P6 (5.6), P7-P8
   (7.3-7.4), P9-P10 (5.7-5.8), P11-P12 (6.2-6.3), P13-P19 (8.3-8.9), P20 (10.3), P21 (11.3), P22 (5.9), P23 (11.4),
   P24-P27 (12.4-12.7), P28 (15.6), P29 (15.8), P30 (17.3), P31 (16.2), P32 (12.8), P33 (5.10).
+- Added after the spec was completed: `Root.OpenRegular(path)`, an unbounded read-only open for callers that read a
+  project file of any size after a `Stat` (the journal's pre-image copy and `Diff`). It opens once with
+  `O_RDONLY|O_NONBLOCK|O_NOFOLLOW_ANY|O_CLOEXEC`, checks the type with `fstat` on that descriptor (`ErrNotRegular`
+  otherwise) and clears `O_NONBLOCK` before returning the file, so a FIFO swapped in after the `Stat` cannot block the
+  open. `OpenFile` still rejects `O_NONBLOCK` (Requirement 18.7). No requirement names it, so it has no register
+  entry; `TestOpenRegularCases`, `TestOpenRegularBlockingCloexec`, the surface list and the symlink table cover it.
 
 ## Task Dependency Graph
 

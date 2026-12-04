@@ -43,6 +43,7 @@ var reviewedSurface = map[string]string{
 	"Root.Close":       "func (*Root) Close() error",
 	"Root.OpenFile":    "func (*Root) OpenFile(path string, flags int, perm os.FileMode) (*os.File, error)",
 	"Root.BoundedRead": "func (*Root) BoundedRead(path string, max int64) ([]byte, error)",
+	"Root.OpenRegular": "func (*Root) OpenRegular(path string) (*os.File, error)",
 	"Root.Stat":        "func (*Root) Stat(path string) (os.FileInfo, error)",
 	"Root.Readlink":    "func (*Root) Readlink(path string) (string, error)",
 	"Root.ReadDir":     "func (*Root) ReadDir(path string) ([]os.DirEntry, error)",

@@ -654,7 +654,7 @@ func (d *differ) open(s fsState) (io.ReadCloser, error) {
 		}
 		return f, nil
 	}
-	f, err := d.root.OpenFile(s.at, os.O_RDONLY, 0)
+	f, err := d.root.OpenRegular(s.at)
 	if err != nil {
 		return nil, fmt.Errorf("open: %w", err)
 	}

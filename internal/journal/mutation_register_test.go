@@ -100,7 +100,12 @@ const (
 		"\tif err := hookFault(stepOpen); err != nil {\n" +
 		"\t\treturn fail(\"open\", err)\n" +
 		"\t}\n" +
-		"\tsrc, err := j.root.OpenFile(path, os.O_RDONLY, 0)\n" +
+		"\t// OpenRegular opens without blocking, so a FIFO swapped in after the Stat is refused instead of waiting for a\n" +
+		"\t// writer; it is reported like any other swap.\n" +
+		"\tsrc, err := j.root.OpenRegular(path)\n" +
+		"\tif errors.Is(err, capfs.ErrNotRegular) {\n" +
+		"\t\treturn fail(\"open\", errSwapped)\n" +
+		"\t}\n" +
 		"\tif err != nil {\n" +
 		"\t\treturn fail(\"open\", err)\n" +
 		"\t}\n" +
@@ -114,7 +119,12 @@ const (
 		"\tif err := hookFault(stepOpen); err != nil {\n" +
 		"\t\treturn fail(\"open\", err)\n" +
 		"\t}\n" +
-		"\tsrc, err := j.root.OpenFile(path, os.O_RDONLY, 0)\n" +
+		"\t// OpenRegular opens without blocking, so a FIFO swapped in after the Stat is refused instead of waiting for a\n" +
+		"\t// writer; it is reported like any other swap.\n" +
+		"\tsrc, err := j.root.OpenRegular(path)\n" +
+		"\tif errors.Is(err, capfs.ErrNotRegular) {\n" +
+		"\t\treturn fail(\"open\", errSwapped)\n" +
+		"\t}\n" +
 		"\tif err != nil {\n" +
 		"\t\treturn fail(\"open\", err)\n" +
 		"\t}\n" +
@@ -229,6 +239,16 @@ func regEntries() []regEntry {
 			File:     regHooksFile,
 			Old:      `if err := j.undo.Sync(); err != nil {`,
 			New:      `if err := error(nil); err != nil {`,
+		},
+		{
+			// The save opens with a plain O_RDONLY OpenFile, so a FIFO swapped in after the Stat blocks the open
+			// waiting for a writer. The named test has the 2 second guard, so the open that never returns fails it.
+			ID:       "journal-save-open-blocks-on-fifo",
+			Criteria: []string{"13.2"},
+			Tests:    []string{"TestHookEntrySwappedAfterStat"},
+			File:     regHooksFile,
+			Old:      `src, err := j.root.OpenRegular(path)`,
+			New:      `src, err := j.root.OpenFile(path, os.O_RDONLY, 0)`,
 		},
 		{
 			// The type check of save lets a FIFO through as a regular file, so the hook opens it. The named tests have

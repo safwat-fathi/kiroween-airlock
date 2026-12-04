@@ -311,7 +311,12 @@ func (j *Journal) savePreImage(op, kind, path string, fi os.FileInfo) (err error
 	if err := hookFault(stepOpen); err != nil {
 		return fail("open", err)
 	}
-	src, err := j.root.OpenFile(path, os.O_RDONLY, 0)
+	// OpenRegular opens without blocking, so a FIFO swapped in after the Stat is refused instead of waiting for a
+	// writer; it is reported like any other swap.
+	src, err := j.root.OpenRegular(path)
+	if errors.Is(err, capfs.ErrNotRegular) {
+		return fail("open", errSwapped)
+	}
 	if err != nil {
 		return fail("open", err)
 	}

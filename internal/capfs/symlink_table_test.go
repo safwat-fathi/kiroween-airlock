@@ -268,6 +268,7 @@ var symtabPathArgs = map[string][]string{
 	"Chmod":       {"path"},
 	"Chtimes":     {"path"},
 	"Mkdir":       {"path"},
+	"OpenRegular": {"path"},
 	"OpenFile":    {"path"},
 	"ReadDir":     {"path"},
 	"Readlink":    {"path"},
@@ -322,6 +323,7 @@ var symtabMiddleRows = []symtabMiddleRow{
 	{symtabOp{"Symlink", "linkPath", "new", func(r *Root, p string) (any, error) { return nil, r.Symlink("planted", p) }}, "new"},
 	{symtabOp{"Truncate", "path", "file", func(r *Root, p string) (any, error) { return nil, r.Truncate(p, 0) }}, "sentinel"},
 	{symtabOp{"BoundedRead", "path", "file", func(r *Root, p string) (any, error) { return r.BoundedRead(p, maxBoundedRead) }}, "sentinel"},
+	{symtabOp{"OpenRegular", "path", "file", func(r *Root, p string) (any, error) { return r.OpenRegular(p) }}, "sentinel"},
 }
 
 // symtabTarget is where a planted symlink points. host returns the raw target string for a link at linkHost.
@@ -390,6 +392,7 @@ var symtabRefuseRows = []symtabFinalRow{
 	{symtabOp{"OpenFile", "path", "rdonly-dir", func(r *Root, p string) (any, error) { return r.OpenFile(p, os.O_RDONLY, 0) }}, true},
 	{symtabOp{"Truncate", "path", "zero", func(r *Root, p string) (any, error) { return nil, r.Truncate(p, 0) }}, false},
 	{symtabOp{"BoundedRead", "path", "file", func(r *Root, p string) (any, error) { return r.BoundedRead(p, maxBoundedRead) }}, false},
+	{symtabOp{"OpenRegular", "path", "file", func(r *Root, p string) (any, error) { return r.OpenRegular(p) }}, false},
 	{symtabOp{"ReadDir", "path", "dir", func(r *Root, p string) (any, error) { return r.ReadDir(p) }}, true},
 }
 

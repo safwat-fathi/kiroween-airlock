@@ -838,6 +838,10 @@ Conventions for every task:
   P30 (9.6), P31 (9.7), P32 (9.8), P33 (11.8), P34 (11.9), P35 (11.10), P36 (11.11), P37 (11.12), P38 (11.13),
   P39 (11.3). Property 26 sits after `Diff` and `Rollback` exist because it checks that both still run on a latched
   Journal.
+- The save hooks and `Diff` open project files with `capfs.Root.OpenRegular` instead of an `O_RDONLY` `OpenFile`, so
+  a FIFO swapped in between the `Stat` and the open is refused instead of blocking the open (Requirement 13.2). In
+  the hooks that open's `ErrNotRegular` is reported as `errSwapped`. `TestHookEntrySwappedAfterStat` has a FIFO case
+  and the register entry `journal-save-open-blocks-on-fifo`.
 
 ## Task Dependency Graph
 

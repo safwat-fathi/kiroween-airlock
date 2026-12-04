@@ -5,6 +5,7 @@ package capfs
 import (
 	"fmt"
 	"io"
+	"os"
 
 	"golang.org/x/sys/unix"
 )
@@ -95,6 +96,54 @@ func checkBoundedRead(path string, st *unix.Stat_t, max int64) error {
 		return fmt.Errorf("%w: bounded read %q: %d bytes, limit %d", ErrTooLarge, path, st.Size, max)
 	}
 	return nil
+}
+
+// OpenRegular opens the regular file at path for reading, with no size limit. It exists for callers that read a
+// project file of any size after a Stat, such as the journal's pre-image copy and diff, where a FIFO swapped in
+// between the Stat and the open must not block the caller.
+//
+// The file is opened once with O_RDONLY|O_NONBLOCK|O_NOFOLLOW_ANY|O_CLOEXEC, so a symlink in any component yields
+// ErrSymlink and a FIFO with no writer does not block the open. The type is then checked with fstat on that
+// descriptor: a directory, FIFO, socket or device yields ErrNotRegular and the descriptor is closed. For a regular
+// file O_NONBLOCK is cleared before the descriptor is returned, so the *os.File reads like any blocking file.
+func (r *Root) OpenRegular(path string) (*os.File, error) {
+	if err := checkPaths(false, path); err != nil {
+		return nil, err
+	}
+	rootFD, err := r.enter()
+	if err != nil {
+		return nil, err
+	}
+	defer r.leave()
+	d, name, err := walkParent(rootFD, path)
+	if err != nil {
+		return nil, err
+	}
+	defer d.close()
+
+	var fd int
+	err = retryEINTR(func() error {
+		var oerr error
+		fd, oerr = unix.Openat(d.fd, name, unix.O_RDONLY|unix.O_NONBLOCK|oNofollowAny|unix.O_CLOEXEC, 0)
+		return oerr
+	})
+	if err != nil {
+		return nil, symlinkError(d.fd, name, "open regular", err)
+	}
+	var st unix.Stat_t
+	if err := retryEINTR(func() error { return unix.Fstat(fd, &st) }); err != nil {
+		closeFD(fd)
+		return nil, fmt.Errorf("capfs: open regular %q: stat: %w", path, err)
+	}
+	if st.Mode&unix.S_IFMT != unix.S_IFREG {
+		closeFD(fd)
+		return nil, fmt.Errorf("%w: open regular %q", ErrNotRegular, path)
+	}
+	if err := unix.SetNonblock(fd, false); err != nil {
+		closeFD(fd)
+		return nil, fmt.Errorf("capfs: open regular %q: clear O_NONBLOCK: %w", path, err)
+	}
+	return os.NewFile(uintptr(fd), path), nil
 }
 
 // fdReader reads from a descriptor capfs owns, retrying EINTR. It never closes the descriptor.
