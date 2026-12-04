@@ -1,0 +1,18 @@
+# Pinned inputs for the airlock guest image pipeline.
+#
+# Grammar: every line is empty, a comment, or KEY=VALUE. Each of the five keys appears
+# exactly once. Values match [A-Za-z0-9._-]+, so a shell can read this file unquoted.
+# Hashes are 64 lowercase hexadecimal digits. Changing a value is a reviewed diff.
+
+# Alpine branch for the indexes, the kernel apk and the packages.
+ALPINE_BRANCH=v3.24
+
+# Alpine minirootfs for aarch64. The hash is the one Alpine publishes in
+# <MINIROOTFS>.sha256 beside the file under releases/aarch64/ on the pinned branch.
+MINIROOTFS=alpine-minirootfs-3.24.1-aarch64.tar.gz
+MINIROOTFS_SHA256=f55a90f69052c5bd6f92cb09a8f47065970830b194c917a006fb94028e721259
+
+# pnpm release. The hash is of pnpm-linux-arm64-musl.tar.gz from the GitHub release
+# v<PNPM_VERSION>, and equals the asset digest that GitHub publishes for that release.
+PNPM_VERSION=12.8.1
+PNPM_SHA256=27ad77bdf5368c1747f46fff0d0ee213ed6185aaf69e13342964f5f7cc3f8714
