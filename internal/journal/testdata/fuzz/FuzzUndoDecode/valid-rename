@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"kind\":\"rename\",\"from\":\"node_modules/.staging/x\",\"to\":\"node_modules/x\"}\n")

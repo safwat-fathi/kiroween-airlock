@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"kind\":\"rename\",\"path\":\"a.txt\",\"from\":\"a\",\"to\":\"b\"}\n")

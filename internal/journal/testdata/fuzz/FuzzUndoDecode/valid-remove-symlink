@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"kind\":\"remove\",\"path\":\"node_modules/.bin/tsc\",\"type\":\"symlink\",\"target\":\"../typescript/bin/tsc\"}\n")

@@ -147,6 +147,8 @@ Out of scope for this spec:
   `mutation_register_test.go` of a package. Each entry names one security rule, the acceptance criteria that state it,
   the tests that catch the rule's removal, and one source mutation.
 - **Mutation_Command**: `python3 scripts/kiro-mutation-check.py` run with `--package` for each named package.
+- **Verification_Gate**: The build or merge check for this feature. It evaluates the commands and scripts that the
+  criteria of requirements 22 and 23 name.
 - **Test_Suite**: The `_test.go` files of the Quota_Package, the Audit_Package and the Journal_Package.
 
 ## Requirements
@@ -174,7 +176,7 @@ the layering table in `.kiro/steering/structure.md` keeps holding and `p9fs` and
 7. WHEN the Layering_Check runs from the repository root in Go_Env after the three packages exist, THE Layering_Check
    SHALL exit with status 0 and write nothing to standard output or standard error.
 8. WHEN the Go_Check runs from the repository root in Go_Env, THE Go_Check SHALL exit with status 0 and write nothing
-   to standard output or standard error.
+   to standard error (this criterion places no limit on standard output).
 
 ### Requirement 2: Budget construction and Take
 
@@ -231,6 +233,13 @@ and is readable only by the host user, so that every session starts a fresh chai
    unchanged.
 4. IF the open fails for any reason other than an existing entry, THEN THE Audit_Package SHALL return a nil Audit_Log
    and an error that wraps the operating-system error with `%w`, and SHALL hold no open file descriptor for the path.
+5. THE Audit_Package SHALL decide in the single open call of criterion 1, and not by a check before that call, whether
+   to create the file or to refuse, so that the operating system atomically refuses to replace any entry that exists at
+   the path, including a symlink whose target does not exist.
+6. WHEN goroutines call `Create` concurrently with one path at which no entry exists, THE Audit_Package SHALL return an
+   Audit_Log to exactly one call and an error for which `errors.Is(err, fs.ErrExist)` is true to every other call.
+7. IF the path is a symlink whose target does not exist, THEN THE Audit_Package SHALL create no file at the target of
+   the symlink.
 
 ### Requirement 5: Record chain and encoding
 
@@ -351,9 +360,8 @@ verifier whose memory does not grow with the log, so that a large log from a lon
 
 #### Acceptance Criteria
 
-1. WHEN the final line of the file has no terminating `\n` and every complete line before it verifies, THE Verifier
-   SHALL return the number of complete Lines, a `tornTail` of true and a nil error, and SHALL neither count nor decode
-   the Torn_Tail.
+1. THE Verifier SHALL verify every complete Line that precedes a Torn_Tail, up to the cut, with the checks of
+   requirement 9 criteria 5 to 11.
 2. IF the file has a Torn_Tail and a complete line before it has a defect, THEN THE Verifier SHALL return an error.
 3. IF a Torn_Tail is longer than the Line_Cap, THEN THE Verifier SHALL return an error.
 4. FOR ALL valid logs of 0 to 50 Records and every truncation offset from 0 to the file size, THE Verifier SHALL return
@@ -366,6 +374,9 @@ verifier whose memory does not grow with the log, so that a large log from a lon
    the removal of final Lines.
 7. THE Test_Suite SHALL include a fuzz target for the Verifier with its seed corpus under `testdata/fuzz/`, and the
    Verifier SHALL return an error or a result without panicking for every fuzz input.
+8. WHEN the final line of the file has no terminating `\n` and every complete line before it verifies, THE Verifier
+   SHALL return the number of complete Lines, a `tornTail` of true and a nil error.
+9. THE Verifier SHALL neither count nor decode a Torn_Tail.
 
 ### Requirement 11: Opening a journal
 
@@ -396,6 +407,8 @@ undo state survives a crash and a restart and can be used by a later `airlock ro
 9. THE Journal SHALL keep Entry_State in memory only, so that a Journal opened on an existing Session_Dir starts with no
    Entry_State.
 10. THE Journal SHALL NOT close the Capfs_Root that the Journal received at `Open`.
+11. IF the final line of the Undo_Log ends with a terminating `\n`, THEN THE Journal_Package SHALL NOT truncate the
+    Undo_Log at `Open`.
 
 ### Requirement 12: Undo_Record encoding
 
@@ -478,8 +491,8 @@ another entry over it, so that the entry can be recreated.
 3. WHEN `BeforeRemove` is called for a path at which nothing exists, THE Journal SHALL return nil and SHALL create no
    Pre_Image and append no record.
 4. WHEN `BeforeRemove` returns nil, THE Journal SHALL drop the Entry_State of the entry and of every entry below it.
-5. WHEN `BeforeRename` is called with a source path and a target path, THE Journal SHALL behave exactly as `BeforeRemove`
-   for the target path.
+5. WHEN `BeforeRename` is called with any source path and any target path, including a source path equal to the target
+   path, THE Journal SHALL behave exactly as `BeforeRemove` called for the target path alone.
 6. IF a step of `BeforeRemove` or `BeforeRename` fails, THEN THE Journal SHALL return an error that wraps the cause with
    `%w`, remove any partial Pre_Image, append no record and leave the project unchanged. The failure conditions of
    requirement 13 criteria 4, 6, 7 and 8 apply.
@@ -502,8 +515,9 @@ slowed and a renamed-over file never keeps stale state.
    the matching path below the target path, and SHALL discard any Entry_State that the target path or an entry below it
    held before the rename.
 5. WHEN `Created` or `Renamed` is called 1,000 times, THE Journal SHALL make no Fsync call during those calls.
-6. WHEN `Created` or `Renamed` returns, THE record SHALL be readable from the Undo_Log by another open file
-   descriptor, because the Journal holds no user-space buffer.
+6. WHEN `Created` or `Renamed` returns, THE Journal SHALL make the record readable from the Undo_Log through any other
+   file descriptor, whether the descriptor was already open before the call began or is opened after the call returns,
+   because the Journal holds no user-space buffer.
 7. FOR ALL operation sequences in which entry B has the Entry_State `saved` and entry A is renamed over B through
    `BeforeRename` and `Renamed`, THE next `BeforeModify` for B SHALL take bytes from the Pre_Image_Budget exactly when
    the Entry_State of A before the rename was none (the stale-state property).
@@ -521,18 +535,21 @@ accepting changes when its own log is damaged, so that no change goes unrecorded
 1. THE Journal SHALL be safe for concurrent calls of `BeforeModify`, `BeforeRemove`, `BeforeRename`, `Created`,
    `Renamed`, `Diff` and `Rollback` from many goroutines, and every Undo_Record SHALL be a whole line.
 2. IF an append to the Undo_Log or an Fsync of the Undo_Log fails, THEN THE Journal SHALL return an error that wraps the
-   cause with `%w`, and every later call of `BeforeModify`, `BeforeRemove`, `BeforeRename`, `Created` and `Renamed`
-   SHALL return an error without changing the Undo_Log or the Pre_Image_Dir.
-3. WHILE the Journal refuses changes under criterion 2, THE Journal SHALL still run `Diff` and `Rollback`.
+   cause with `%w`.
+3. WHILE the Journal refuses changes under criterion 8, THE Journal SHALL still run `Diff` and `Rollback`.
 4. WHEN `Close` is called on an open Journal, THE Journal SHALL Fsync the Undo_Log, close the Undo_Log file descriptor and
    return nil.
 5. WHEN `Close` is called on a closed Journal, THE Journal SHALL return an error for which
    `errors.Is(err, Journal_ErrClosed)` is true. WHEN any other method is called on a closed Journal, THE Journal SHALL
    return an error for which `errors.Is(err, Journal_ErrClosed)` is true and SHALL change nothing.
-6. THE Journal SHALL wrap every error from the Capfs_Root with `%w`, so that `errors.Is(err, capfs.ErrSymlink)` and
-   `errors.Is(err, capfs.ErrEscapes)` remain true for the errors that the Capfs_Root produced.
+6. WHEN a Capfs_Root method returns an error and the Journal returns an error because of it, THE Journal SHALL wrap the
+   Capfs_Root error with `%w`, so that `errors.Is(err, capfs.ErrSymlink)` and `errors.Is(err, capfs.ErrEscapes)`
+   remain true for the errors that the Capfs_Root produced.
 7. THE methods of the Journal other than `Rollback` SHALL change no byte of the project tree, because those methods
    change only the Session_Dir.
+8. IF an append to the Undo_Log or an Fsync of the Undo_Log has failed, THEN THE Journal SHALL return an error from every
+   later call of `BeforeModify`, `BeforeRemove`, `BeforeRename`, `Created` and `Renamed`, without changing the Undo_Log
+   or the Pre_Image_Dir.
 
 ### Requirement 17: Rollback restores the project
 
@@ -559,8 +576,9 @@ hostile install leaves nothing behind.
    record.
 7. WHILE the process umask has any value, THE Journal SHALL restore a file or directory with exactly the recorded
    permission bits (the low nine bits).
-8. WHEN the entry to restore has current permission bits that forbid writing by the host user, THE Journal SHALL still
-   restore its bytes and its permission bits.
+8. WHEN the entry to restore has current permission bits that forbid writing by the host user, THE Journal SHALL
+   temporarily override those bits with `Chmod` so that the host user can write the entry and the restore can
+   complete.
 9. THE Journal SHALL remove only entries that a `create` record or a type replacement names, and SHALL perform no
    recursive removal.
 10. IF a record carries a path that the Capfs_Root rejects (absolute, containing `..`, empty or containing a NUL
@@ -575,6 +593,9 @@ hostile install leaves nothing behind.
     first step, with no extra entry (the rollback property).
 13. FOR ALL operation sequences of criterion 12, a Journal opened afresh on the same Session_Dir after the original
     Journal is closed SHALL restore the same tree with `Rollback`.
+14. WHEN the Journal has temporarily overridden the permission bits of an entry under criterion 8, THE Journal SHALL
+    restore the bytes of the entry and then set the recorded permission bits (the low nine bits) on the entry with
+    `Chmod`.
 
 ### Requirement 18: Rollback failure, idempotence and Retire
 
@@ -672,10 +693,14 @@ controls, so that a planted symlink or a hostile name cannot make the host read 
    `not-compared` and SHALL return an error, joined with `errors.Join`, in addition to the Diff_Items.
 10. IF reading the Current_State returns an error for which `errors.Is(err, capfs.ErrSymlink)` is true, THEN THE Journal
     SHALL return a Diff_Item of kind `not-compared` and SHALL return that error joined with the other errors.
-11. THE Journal SHALL put the current path and the original path of each Diff_Item in their own fields, and SHALL NOT
-    place a path in the header lines of the diff text.
+11. THE Journal SHALL carry, in each Diff_Item that reports a path, the current path in one field and the original path
+    in a separate field, with both fields present.
 12. WHEN `Diff` returns, THE Undo_Log, the Pre_Image_Dir and the project tree SHALL be identical to their state before
     the call.
+13. WHEN no `rename` record moved an Entry or an ancestor directory of the Entry, THE Journal SHALL set the original
+    path field and the current path field of the Diff_Item of the Entry to the same path.
+14. THE Journal SHALL NOT combine the current path and the original path of a Diff_Item in a single field.
+15. THE Journal SHALL NOT place a path in the header lines of the diff text.
 
 ### Requirement 21: Summarizing package-output trees
 
@@ -726,6 +751,9 @@ marked, so that the journal cannot reintroduce the symlink and race problems tha
 5. THE Journal_Package SHALL run no host program other than `/usr/bin/diff`, and SHALL run it by absolute path.
 6. THE Test_Suite of the Journal_Package SHALL use a real Capfs_Root opened on a `t.TempDir()` directory, and SHALL NOT
    replace the Capfs_Root with a fake.
+7. WHEN the Confinement_Check fails to run from the repository root, including through a tool error, a missing
+   dependency or a misconfiguration, THE Verification_Gate SHALL report a failure that blocks the build or merge, and
+   SHALL NOT count the missing run as a pass.
 
 ### Requirement 23: Verification and mutation discipline
 
@@ -734,11 +762,12 @@ when the rule is removed, so that a passing test suite proves something.
 
 #### Acceptance Criteria
 
-1. WHEN `go vet ./internal/quota ./internal/audit ./internal/journal` and `go test -race -count=1 ./internal/quota
-   ./internal/audit ./internal/journal` run in Go_Env, THE three packages SHALL cause both commands to exit with
-   status 0.
-2. WHEN `go test -race -count=1 ./internal/policy ./internal/capfs` runs in Go_Env after this feature is added, THE
-   Policy_Package and the Capfs_Package tests SHALL pass without any change to those packages.
+1. WHEN the Verification_Gate is evaluated, THE Verification_Gate SHALL require that both `go vet ./internal/quota
+   ./internal/audit ./internal/journal` and `go test -race -count=1 ./internal/quota ./internal/audit
+   ./internal/journal` have run in Go_Env and have each exited with status 0.
+2. WHEN the Verification_Gate is evaluated after this feature is added, THE Verification_Gate SHALL require that
+   `go test -race -count=1 ./internal/policy ./internal/capfs` has run in Go_Env and has exited with status 0, with no
+   change to the files of the Policy_Package and the Capfs_Package.
 3. THE Test_Suite of each of the three packages SHALL include a `TestMain` that exits with a non-zero status before any
    test runs when `AIRLOCK_STATE`, `AIRLOCK_HOME` or `AIRLOCK_CACHE` names an existing path, and SHALL set those three
    variables to paths below `t.TempDir()` in every test that touches files.
@@ -753,10 +782,10 @@ when the rule is removed, so that a passing test suite proves something.
 7. THE Security_Rule_Register of the Quota_Package SHALL contain an entry for each of requirement 2 criteria 5 and 6 and
    requirement 3 criteria 1 and 2. THE Security_Rule_Register of the Audit_Package SHALL contain an entry for each of
    requirement 4 criteria 1 and 3, requirement 5 criteria 2, 3, 4 and 8, requirement 6 criterion 2, requirement 7
-   criteria 1, 2 and 3, requirement 8 criterion 4, requirement 9 criteria 5 to 11, and requirement 10 criterion 1. THE
-   Security_Rule_Register of the Journal_Package SHALL contain an entry for each of requirement 11 criteria 3, 5 and 7,
+   criteria 1, 2 and 3, requirement 8 criterion 4, requirement 9 criteria 5 to 11, and requirement 10 criteria 1 and 8.
+   THE Security_Rule_Register of the Journal_Package SHALL contain an entry for each of requirement 11 criteria 3, 5 and 7,
    requirement 13 criteria 1, 2, 6 and 7, requirement 14 criterion 2, requirement 15 criterion 4, requirement 16
-   criterion 2, requirement 17 criteria 3, 6, 9, 10 and 11, requirement 18 criteria 2 and 3, requirement 19 criterion
+   criterion 8, requirement 17 criteria 3, 6, 9, 10 and 11, requirement 18 criteria 2 and 3, requirement 19 criterion
    10, and requirement 20 criteria 1, 2 and 10.
 8. WHEN the Mutation_Command runs with `--package internal/quota --package internal/audit --package internal/journal`
    from the repository root in Go_Env, THE Mutation_Command SHALL report every entry as CAUGHT and exit with status 0.
@@ -765,3 +794,5 @@ when the rule is removed, so that a passing test suite proves something.
    a reason.
 10. THE Test_Suite SHALL leave no file outside `t.TempDir()` directories and SHALL NOT read or write the real home
     directory, the real Keychain or the real state directory.
+11. WHEN a command that criterion 1 or criterion 2 names does not run to completion, including when the command cannot
+    start, THE Verification_Gate SHALL report a failure for that command, whatever the result of the other commands.

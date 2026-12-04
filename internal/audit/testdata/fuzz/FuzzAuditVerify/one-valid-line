@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"seq\":1,\"time\":\"2026-05-01T12:00:00Z\",\"phase\":\"pkg:install\",\"op\":\"open\",\"path\":\"src/index.js\",\"decision\":\"allow\",\"detail\":\"detail 0\",\"prev\":\"airlock-audit-v1\",\"hash\":\"fa31b6d7fb8f0cfdfe0f184e2e310855f31e7c15857ce60a813b6808d363237a\"}\n")

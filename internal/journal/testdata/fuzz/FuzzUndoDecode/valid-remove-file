@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"kind\":\"remove\",\"path\":\"dist/app.js\",\"type\":\"file\",\"mode\":0,\"size\":0,\"pre\":1}\n")

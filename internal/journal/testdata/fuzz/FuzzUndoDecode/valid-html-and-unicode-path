@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"kind\":\"create\",\"path\":\"a<b>&c/café/日本\",\"type\":\"file\"}\n")

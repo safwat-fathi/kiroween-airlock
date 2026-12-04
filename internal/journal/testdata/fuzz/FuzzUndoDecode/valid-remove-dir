@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"kind\":\"remove\",\"path\":\"docs/old\",\"type\":\"dir\",\"mode\":0}\n")

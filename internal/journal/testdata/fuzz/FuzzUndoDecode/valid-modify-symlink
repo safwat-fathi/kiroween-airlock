@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"kind\":\"modify\",\"path\":\"bin/cli\",\"type\":\"symlink\",\"target\":\"../lib/cli.js\"}\n")

@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"kind\":\"create\",\"path\":\"node_modules/x/index.js\",\"type\":\"file\"}\n")

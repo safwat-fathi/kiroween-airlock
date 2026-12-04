@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"kind\":\"modify\",\"path\":\"a\",\"type\":\"dir\",\"mode\":420.5}\n")

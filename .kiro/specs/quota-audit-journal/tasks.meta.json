@@ -1,0 +1,1279 @@
+{
+  "pbtResults": {
+    "1.6 Write property test for negative takes in `internal/quota/prop_negative_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796119266287
+    },
+    "1.7 Write property test for concurrent takes in `internal/quota/prop_concurrent_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796119317632
+    },
+    "1.5 Write property test for unlimited budgets in `internal/quota/prop_unlimited_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796119376887
+    },
+    "3.8 Write property test for the hash chain in `internal/audit/prop_chain_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121106823
+    },
+    "3.7 Write property test for exclusive creation in `internal/audit/prop_create_exclusive_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121169418
+    },
+    "3.11 Write property test for the fsync rule in `internal/audit/prop_fsync_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121375125
+    },
+    "3.9 Write property test for line framing in `internal/audit/prop_newline_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121435612
+    },
+    "4.5 Write property test for accepting valid logs in `internal/audit/prop_verify_accepts_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796123332843
+    },
+    "4.6 Write property test for tamper detection in `internal/audit/prop_verify_tamper_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796123390305
+    },
+    "4.7 Write property test for error text in `internal/audit/prop_verify_errtext_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796123829488
+    },
+    "4.9 Write property test for bounded memory in `internal/audit/prop_verify_memory_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796125152829
+    },
+    "7.8 Write property test for budget conservation in `internal/journal/prop_budget_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796133177844
+    },
+    "7.10 Write property test for `BeforeRename` in `internal/journal/prop_beforerename_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796134668982
+    },
+    "9.4 Write property test for the rollback round trip in `internal/journal/prop_rollback_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221659006
+    },
+    "9.5 Write property test for permission restore in `internal/journal/prop_rollback_perms_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221659007
+    },
+    "9.6 Write property test for a fresh Journal in `internal/journal/prop_rollback_fresh_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221659008
+    },
+    "9.7 Write property test for idempotence in `internal/journal/prop_rollback_idempotent_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221659009
+    },
+    "9.8 Write property test for Retire in `internal/journal/prop_retire_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221659010
+    },
+    "11.3 Write property test for summarizing in `internal/journal/prop_summarize_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238328498
+    },
+    "11.8 Write property test for diff exactness in `internal/journal/prop_diff_exact_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264597816
+    },
+    "11.9 Write property test for classification in `internal/journal/prop_diff_classify_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264597817
+    },
+    "11.10 Write property test for renames in `internal/journal/prop_diff_rename_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264597818
+    },
+    "11.11 Write property test for read-only behavior in `internal/journal/prop_diff_readonly_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264597819
+    },
+    "11.12 Write property test for item paths in `internal/journal/prop_diff_paths_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264597820
+    },
+    "11.13 Write property test for the tool invocation in `internal/journal/prop_difftool_args_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264597821
+    },
+    "11.14 Write property test for the failure latch in `internal/journal/prop_latch_test.go` (`//go:build darwin`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264597822
+    }
+  },
+  "executionHistory": {
+    "1.1 Implement `internal/quota/quota.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915750
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118922953
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119150818
+      }
+    ],
+    "1.2 Create the quota test scaffolding in `internal/quota/main_test.go` and `internal/quota/purity_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915755
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118923070
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119151679
+      }
+    ],
+    "1.3 Write quota unit tests in `internal/quota/quota_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915759
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119155378
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119397951
+      }
+    ],
+    "1.4 Write property test for the sequential model in `internal/quota/prop_sequential_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915763
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119155386
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119397969
+      }
+    ],
+    "1.5 Write property test for unlimited budgets in `internal/quota/prop_unlimited_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915766
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119156135
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119397981
+      }
+    ],
+    "1.6 Write property test for negative takes in `internal/quota/prop_negative_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915771
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119156931
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119398092
+      }
+    ],
+    "1.7 Write property test for concurrent takes in `internal/quota/prop_concurrent_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915774
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119157795
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119398115
+      }
+    ],
+    "1.8 Write the quota Security_Rule_Register in `internal/quota/mutation_register_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915777
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119401089
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119732605
+      }
+    ],
+    "2. Checkpoint: build-order step 3, part 1 (`quota`) passes": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915780
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119734697
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119784909
+      }
+    ],
+    "3.1 Implement the single encoder in `internal/audit/encode.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915783
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119790615
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119859200
+      }
+    ],
+    "3.2 Implement the log in `internal/audit/audit.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915786
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119862944
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796120360412
+      }
+    ],
+    "3.3 Create the audit test scaffolding in `internal/audit/main_test.go`, `internal/audit/purity_test.go` and `internal/audit/gen_records_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915789
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796120363941
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796120875618
+      }
+    ],
+    "3.4 Write encoder unit tests in `internal/audit/encode_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915792
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796120882004
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796121227738
+      }
+    ],
+    "3.5 Write `Create` tests in `internal/audit/create_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915795
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796120882014
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796121227753
+      }
+    ],
+    "3.6 Write append, close, limit and fsync tests in `internal/audit/append_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915798
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796120882022
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796121228096
+      }
+    ],
+    "3.7 Write property test for exclusive creation in `internal/audit/prop_create_exclusive_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915801
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796120882375
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796121228896
+      }
+    ],
+    "3.8 Write property test for the hash chain in `internal/audit/prop_chain_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915804
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796120883227
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796121229512
+      }
+    ],
+    "3.9 Write property test for line framing in `internal/audit/prop_newline_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915810
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796121233401
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122931507
+      }
+    ],
+    "3.10 Write property test for the append round trip in `internal/audit/prop_roundtrip_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915818
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796121233564
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122931521
+      }
+    ],
+    "3.11 Write property test for the fsync rule in `internal/audit/prop_fsync_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915824
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796121234364
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122931933
+      }
+    ],
+    "4.1 Implement `internal/audit/verify.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915829
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119863245
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796120360711
+      }
+    ],
+    "4.2 Write the corruption generator in `internal/audit/gen_corrupt_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915835
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796121234938
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122932690
+      }
+    ],
+    "4.3 Write `Verify` unit tests in `internal/audit/verify_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915845
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122936945
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796123854107
+      }
+    ],
+    "4.4 Write property test for the size limit in `internal/audit/prop_limit_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915849
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122936955
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796123854120
+      }
+    ],
+    "4.5 Write property test for accepting valid logs in `internal/audit/prop_verify_accepts_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915852
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122937628
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796123855056
+      }
+    ],
+    "4.6 Write property test for tamper detection in `internal/audit/prop_verify_tamper_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915855
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122938733
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796123855857
+      }
+    ],
+    "4.7 Write property test for error text in `internal/audit/prop_verify_errtext_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915858
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122939212
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796123856840
+      }
+    ],
+    "4.8 Write property test for truncation in `internal/audit/prop_verify_truncate_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915861
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796123860059
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796126496856
+      }
+    ],
+    "4.9 Write property test for bounded memory in `internal/audit/prop_verify_memory_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915864
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796123861155
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796126496872
+      }
+    ],
+    "4.10 Write `FuzzAuditVerify` in `internal/audit/fuzz_verify_test.go` with its seed corpus": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915867
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796123862050
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796126496887
+      }
+    ],
+    "4.11 Write the audit Security_Rule_Register in `internal/audit/mutation_register_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915870
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796126501122
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796127955019
+      }
+    ],
+    "5. Checkpoint: build-order step 3, part 2 (`audit`) passes": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915873
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796127962735
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128616465
+      }
+    ],
+    "6.1 Implement the undo record in `internal/journal/undo.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915876
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128621283
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128896766
+      }
+    ],
+    "6.2 Implement the entry-state trie in `internal/journal/state.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915879
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128621564
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128897419
+      }
+    ],
+    "6.3 Create the journal test scaffolding in `internal/journal/main_test.go` and `internal/journal/purity_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915883
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128905935
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796129468626
+      }
+    ],
+    "6.4 Write undo-record unit tests in `internal/journal/undo_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915886
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128905947
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796129468639
+      }
+    ],
+    "6.5 Write property test for undo-record round trips in `internal/journal/prop_undo_roundtrip_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915889
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128906179
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796129469265
+      }
+    ],
+    "6.6 Write property test for the undo-record schema in `internal/journal/prop_undo_schema_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915892
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128907235
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796129470311
+      }
+    ],
+    "6.7 Write `FuzzUndoDecode` in `internal/journal/fuzz_undo_test.go` with its seed corpus": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915895
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796128908084
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796129471030
+      }
+    ],
+    "6.8 Write entry-state trie unit tests in `internal/journal/state_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915898
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796129479173
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796130375473
+      }
+    ],
+    "7.1 Implement `Journal`, `Open` and `Close` in `internal/journal/journal.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915901
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796130380963
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796130735123
+      }
+    ],
+    "7.2 Implement the hooks in `internal/journal/hooks.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915904
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796130739170
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796131534680
+      }
+    ],
+    "7.3 Write the journal test helpers in `internal/journal/helpers_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915907
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796131538122
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796132378366
+      }
+    ],
+    "7.4 Write `Open` and `Close` tests in `internal/journal/open_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915910
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796132387232
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134043299
+      }
+    ],
+    "7.5 Write hook unit tests in `internal/journal/hooks_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915913
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796132387240
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134043312
+      }
+    ],
+    "7.6 Write property test for pre-image names in `internal/journal/prop_prename_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915916
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796132387340
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134044361
+      }
+    ],
+    "7.7 Write property test for save-once in `internal/journal/prop_saveonce_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915921
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796132388158
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134045155
+      }
+    ],
+    "7.8 Write property test for budget conservation in `internal/journal/prop_budget_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915924
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796132388985
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134046039
+      }
+    ],
+    "7.9 Write property test for special files in `internal/journal/prop_special_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915926
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134054523
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796135470653
+      }
+    ],
+    "7.10 Write property test for `BeforeRename` in `internal/journal/prop_beforerename_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915929
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134054619
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796135470738
+      }
+    ],
+    "7.11 Write property test for state through remove and rename in `internal/journal/prop_state_follow_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915932
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134055717
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796135470949
+      }
+    ],
+    "7.12 Write property test for stale state in `internal/journal/prop_stale_state_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915935
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134056517
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796135472028
+      }
+    ],
+    "7.13 Write property test for lazy records in `internal/journal/prop_lazy_records_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915938
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796134057420
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796135472796
+      }
+    ],
+    "7.14 Write property test for capfs sentinels in `internal/journal/prop_capfs_errors_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915941
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796135476730
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796136803210
+      }
+    ],
+    "8. Checkpoint: `Open` and the hooks pass": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915944
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796136807648
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796137313930
+      }
+    ],
+    "9.1 Implement `Rollback` in `internal/journal/rollback.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915947
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796137331884
+      }
+    ],
+    "9.2 Write the operation-sequence generator in `internal/journal/gen_ops_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915950
+      },
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796137331891
+      }
+    ],
+    "9.3 Write rollback unit tests in `internal/journal/rollback_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915952
+      }
+    ],
+    "9.4 Write property test for the rollback round trip in `internal/journal/prop_rollback_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915957
+      }
+    ],
+    "9.5 Write property test for permission restore in `internal/journal/prop_rollback_perms_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915960
+      }
+    ],
+    "9.6 Write property test for a fresh Journal in `internal/journal/prop_rollback_fresh_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915964
+      }
+    ],
+    "9.7 Write property test for idempotence in `internal/journal/prop_rollback_idempotent_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915967
+      }
+    ],
+    "9.8 Write property test for Retire in `internal/journal/prop_retire_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915970
+      }
+    ],
+    "10. Checkpoint: build-order step 3 statement on rollback": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915973
+      }
+    ],
+    "11.1 Implement the result types and `Summarize` in `internal/journal/summary.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915975
+      }
+    ],
+    "11.2 Write `Summarize` unit tests in `internal/journal/summary_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915978
+      }
+    ],
+    "11.3 Write property test for summarizing in `internal/journal/prop_summarize_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915981
+      }
+    ],
+    "11.4 Implement the diff-tool runner in `internal/journal/difftool.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915984
+      }
+    ],
+    "11.5 Implement `Diff` in `internal/journal/diff.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915987
+      }
+    ],
+    "11.6 Write diff-tool runner tests in `internal/journal/difftool_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915990
+      }
+    ],
+    "11.7 Write `Diff` unit tests in `internal/journal/diff_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118915994
+      }
+    ],
+    "11.8 Write property test for diff exactness in `internal/journal/prop_diff_exact_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916008
+      }
+    ],
+    "11.9 Write property test for classification in `internal/journal/prop_diff_classify_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916014
+      }
+    ],
+    "11.10 Write property test for renames in `internal/journal/prop_diff_rename_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916018
+      }
+    ],
+    "11.11 Write property test for read-only behavior in `internal/journal/prop_diff_readonly_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916021
+      }
+    ],
+    "11.12 Write property test for item paths in `internal/journal/prop_diff_paths_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916024
+      }
+    ],
+    "11.13 Write property test for the tool invocation in `internal/journal/prop_difftool_args_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916027
+      }
+    ],
+    "11.14 Write property test for the failure latch in `internal/journal/prop_latch_test.go` (`//go:build darwin`)": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916032
+      }
+    ],
+    "12.1 Write the register scaffolding and the open and hook entries in `internal/journal/mutation_register_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916035
+      }
+    ],
+    "12.2 Add the rollback and diff entries to `internal/journal/mutation_register_test.go`": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916038
+      }
+    ],
+    "13. Checkpoint: build-order step 3 (`quota`, `audit`, `journal`) passes": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916041
+      }
+    ],
+    "14. Final checkpoint: full verification": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796118916044
+      }
+    ],
+    "1. `internal/quota`: the lock-free byte budget": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796119732610
+      }
+    ],
+    "3. `internal/audit`: encoder, log creation, append, close": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796122931937
+      }
+    ],
+    "4. `internal/audit`: `Verify`, torn tails and the size limit": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796127955024
+      }
+    ],
+    "6. `internal/journal`: undo-record format and the entry-state trie": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796130375479
+      }
+    ],
+    "7. `internal/journal`: `Open`, the failure latch and the five hooks": [
+      {
+        "executionId": "0435de0d-18ee-4f6b-8027-797b22bfddb3",
+        "chatSessionId": "sess_3095a2c2-4383-46d3-a1f7-d3c050f35f8b",
+        "timestamp": 1796136803218
+      }
+    ]
+  }
+}
