@@ -104,7 +104,7 @@ func runInit() error {
 
 func loadModules() error {
 	for _, name := range kernelModules {
-		p := "/lib/modules/" + name + ".ko.gz"
+		p := "/modules/" + name + ".ko.gz"
 		f, err := os.Open(p)
 		if err != nil {
 			return fmt.Errorf("open module %s: %w", name, err)
@@ -149,15 +149,49 @@ func dialVsockFD(port uint32) (int, error) {
 	return fd, nil
 }
 
+type vsockAddr uint32
+
+func (a vsockAddr) Network() string { return "vsock" }
+func (a vsockAddr) String() string  { return fmt.Sprintf("vsock:2:%d", uint32(a)) }
+
+type vsockConn struct {
+	f    *os.File
+	port uint32
+}
+
+func (c *vsockConn) Read(p []byte) (int, error)         { return c.f.Read(p) }
+func (c *vsockConn) Write(p []byte) (int, error)        { return c.f.Write(p) }
+func (c *vsockConn) Close() error                       { return c.f.Close() }
+func (c *vsockConn) LocalAddr() net.Addr                { return vsockAddr(0) }
+func (c *vsockConn) RemoteAddr() net.Addr               { return vsockAddr(c.port) }
+func (c *vsockConn) SetDeadline(t time.Time) error      { return c.f.SetDeadline(t) }
+func (c *vsockConn) SetReadDeadline(t time.Time) error  { return c.f.SetReadDeadline(t) }
+func (c *vsockConn) SetWriteDeadline(t time.Time) error { return c.f.SetWriteDeadline(t) }
+func (c *vsockConn) CloseWrite() error {
+	raw, err := c.f.SyscallConn()
+	if err != nil {
+		return err
+	}
+	var serr error
+	if err := raw.Control(func(fd uintptr) {
+		serr = unix.Shutdown(int(fd), unix.SHUT_WR)
+	}); err != nil {
+		return err
+	}
+	return serr
+}
+
 func dialVsockConn(port uint32) (net.Conn, error) {
 	fd, err := dialVsockFD(port)
 	if err != nil {
 		return nil, err
 	}
+	if err := unix.SetNonblock(fd, true); err != nil {
+		_ = unix.Close(fd)
+		return nil, err
+	}
 	f := os.NewFile(uintptr(fd), fmt.Sprintf("vsock:%d", port))
-	c, err := net.FileConn(f)
-	_ = f.Close()
-	return c, err
+	return &vsockConn{f: f, port: port}, nil
 }
 
 func mountRootfsAndWorkspace(cmdline string, fsFD int) error {
@@ -193,8 +227,8 @@ func mountRootfsAndWorkspace(cmdline string, fsFD int) error {
 		_ = os.MkdirAll(dir, 0o755)
 		_ = os.Chown(dir, 0, 0)
 	}
-	_ = os.Chmod("/rootfs/tmp", 0o1777)
-	_ = os.Chmod("/rootfs/var/tmp", 0o1777)
+	_ = os.Chmod("/rootfs/tmp", os.ModeSticky|0o777)
+	_ = os.Chmod("/rootfs/var/tmp", os.ModeSticky|0o777)
 
 	_ = os.MkdirAll("/rootfs/dev/pts", 0o755)
 	if err := unix.Mount("devpts", "/rootfs/dev/pts", "devpts", unix.MS_NOSUID|unix.MS_NOEXEC, "mode=0620,ptmxmode=0666"); err != nil {

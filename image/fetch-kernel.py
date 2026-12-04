@@ -261,10 +261,28 @@ def select_record(records: list, name: str = KERNEL_PACKAGE) -> alpine.IndexReco
     return chosen[0]
 
 
+_MODULE_FILES = frozenset(m + ".ko.gz" for m in MODULE_SET)
+
+
+def _is_unused_module(member: alpine.Member) -> bool:
+    """True for a regular `.ko.gz` kernel module outside MODULE_SET.
+
+    Linux's netfilter tree contains case-colliding pairs (e.g. xt_DSCP.ko.gz
+    and xt_dscp.ko.gz) that cannot coexist on case-insensitive macOS volumes.
+    """
+    if member.kind != "file":
+        return False
+    parts = normalized_name(member.name).split("/")
+    if not parts or ".." in parts or "" in parts:
+        return False
+    base = parts[-1]
+    return base.endswith(".ko.gz") and base not in _MODULE_FILES
+
+
 def extract_wanted(root: str, tar_bytes: bytes) -> None:
     """Extract the wanted members of the tar `tar_bytes` below `root`; every one goes through extract_member."""
     for member in alpine.members_from_tar(tar_bytes):
-        if wanted_member(member.name):
+        if wanted_member(member.name) and not _is_unused_module(member):
             alpine.extract_member(root, member)
 
 

@@ -29,12 +29,14 @@ opencode-stage:
 agent-stage: opencode-stage
 	sh image/stage-agent.sh
 
-rootfs: initramfs
+rootfs: initramfs agent-stage
 	sh image/fetch-pnpm.sh
 	python3 image/build-rootfs.py \
 		--size-gb $(SIZE_GB) \
 		$(foreach p,$(PKGS),--pkg $(p)) \
 		--extra image/cache/pnpm/pnpm /usr/local/bin/pnpm \
+		--extra image/cache/agent/node_modules/.pnpm/@anthropic-ai+claude-code-linux-arm64-musl@*/node_modules/@anthropic-ai/claude-code-linux-arm64-musl/claude /usr/local/bin/claude \
+		--extra image/cache/opencode/node_modules/.pnpm/opencode-linux-arm64-musl@*/node_modules/opencode-linux-arm64-musl/bin/opencode /usr/local/bin/opencode \
 		--extra testdata/bench /fixture \
 		--extra image/bench.sh /bench.sh
 

@@ -62,12 +62,12 @@ func pkgCacheDir() string {
 
 func defaultProviderPathPrefixes() map[string][]string {
 	return map[string][]string{
-		"anthropic":   {"/v1"},
-		"claude":      {"/v1"},
-		"openrouter":  {"/v1"},
-		"meta":        {"/v1"},
-		"google":      {"/v1beta"},
-		"opencode-go": {"/v1"},
+		"anthropic":   {"v1/"},
+		"claude":      {"v1/"},
+		"openrouter":  {"v1/"},
+		"meta":        {"v1/"},
+		"google":      {"v1beta/"},
+		"opencode-go": {"v1/"},
 	}
 }
 
