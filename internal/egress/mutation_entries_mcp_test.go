@@ -1,0 +1,148 @@
+package egress
+
+// init adds the register entries for requirement 17 to 22: the MCP gateway.
+// See mutation_register_test.go for the format and the rules.
+func init() {
+	secregEntries = append(secregEntries,
+		secregEntry{
+			ID:       "egress-mcp-server-name-must-match",
+			Criteria: []string{"17.1"},
+			Tests:    []string{"TestMCPRefusals", "TestProp26MCPServerNameDispatch"},
+			File:     secregPackage + "/mcp.go",
+			Old:      "\t\tsess = g.sessions[name]\n",
+			New:      "\t\tsess = g.sessions[strings.ToLower(name)]\n",
+		},
+		secregEntry{
+			ID:       "egress-mcp-request-cap",
+			Criteria: []string{"17.3"},
+			Tests:    []string{"TestMCPRequestCap", "TestProp27MCPBodySize"},
+			File:     secregPackage + "/mcp.go",
+			Old:      "return body, int64(len(body)) > mcpRequestCap",
+			New:      "return body, int64(len(body)) > mcpRequestCap*2",
+		},
+		secregEntry{
+			ID:       "egress-mcp-tools-list-filter",
+			Criteria: []string{"19.2"},
+			Tests:    []string{"TestMCPToolsList", "TestProp32MCPToolsList"},
+			File:     secregPackage + "/mcp_tools.go",
+			Old:      "if g.h.permit.MCPToolAllowed(server, name) {",
+			New:      "if g.h.permit.MCPToolAllowed(server, name) || name != \"\" {",
+		},
+		secregEntry{
+			ID:       "egress-mcp-tools-call-allowlist",
+			Criteria: []string{"20.2"},
+			Tests:    []string{"TestMCPToolsCall", "TestProp33MCPToolsCallParams"},
+			File:     secregPackage + "/mcp_tools.go",
+			Old:      "if !g.h.permit.MCPToolAllowed(server, name) {",
+			New:      "if !g.h.permit.MCPToolAllowed(server, name) && name == \"\" {",
+		},
+		secregEntry{
+			ID:       "egress-mcp-tools-call-arguments-object",
+			Criteria: []string{"20.3"},
+			Tests:    []string{"TestMCPToolsCall", "TestProp33MCPToolsCallParams"},
+			File:     secregPackage + "/mcp_tools.go",
+			Old:      "if hasArgs && firstByte(args) != '{' {",
+			New:      "if hasArgs && firstByte(args) == '\"' {",
+		},
+		secregEntry{
+			ID:       "egress-mcp-tools-call-builds-its-own-message",
+			Criteria: []string{"20.4", "22.1"},
+			Tests:    []string{"TestMCPToolsCall", "TestProp39MCPProvenance"},
+			File:     secregPackage + "/mcp_tools.go",
+			Old:      "outgoing, err := encodeJSON(built)",
+			New:      "outgoing, err := encodeJSON(rawParams)",
+		},
+		secregEntry{
+			ID:       "egress-mcp-redirect-is-a-failure",
+			Criteria: []string{"21.1"},
+			Tests:    []string{"TestMCPUpstreamFailures"},
+			File:     secregPackage + "/mcp.go",
+			Old:      "CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },",
+			New:      "CheckRedirect: func(*http.Request, []*http.Request) error { return nil },",
+		},
+		secregEntry{
+			ID:       "egress-mcp-accept-header",
+			Criteria: []string{"21.2"},
+			Tests:    []string{"TestMCPHeaders", "TestProp34MCPUpstreamHeaders"},
+			File:     secregPackage + "/mcp_client.go",
+			Old:      "[]string{\"application/json, text/event-stream\"}",
+			New:      "[]string{\"*/*\"}",
+		},
+		secregEntry{
+			ID:       "egress-mcp-bearer-header",
+			Criteria: []string{"21.2"},
+			Tests:    []string{"TestMCPHeaders", "TestProp34MCPUpstreamHeaders"},
+			File:     secregPackage + "/mcp_client.go",
+			Old:      "[]string{\"Bearer \" + secret}",
+			New:      "[]string{secret}",
+		},
+		secregEntry{
+			ID:       "egress-mcp-reply-cap",
+			Criteria: []string{"21.5"},
+			Tests:    []string{"TestMCPReplyFormats", "TestMCPUpstreamFailures"},
+			File:     secregPackage + "/mcp_client.go",
+			Old:      "if int64(len(data)) > mcpReplyCap {",
+			New:      "if int64(len(data)) > mcpReplyCap*2 {",
+		},
+		secregEntry{
+			ID:       "egress-mcp-call-timeout",
+			Criteria: []string{"21.7"},
+			Tests:    []string{"TestMCPTimeout"},
+			File:     secregPackage + "/mcp.go",
+			Old:      "context.WithTimeout(r.Context(), mcpCallTimeout)",
+			New:      "context.WithCancel(r.Context())",
+		},
+		secregEntry{
+			ID:       "egress-mcp-concurrency-limit",
+			Criteria: []string{"21.8"},
+			Tests:    []string{"TestMCPConcurrencyLimit"},
+			File:     secregPackage + "/mcp_client.go",
+			Old:      "if n >= int64(mcpConcurrencyLimit) {",
+			New:      "if n >= int64(mcpConcurrencyLimit)*100 {",
+		},
+		secregEntry{
+			ID:       "egress-mcp-call-frees-its-place",
+			Criteria: []string{"21.8"},
+			Tests:    []string{"TestMCPConcurrencyLimit"},
+			File:     secregPackage + "/mcp.go",
+			Old:      "\tdefer sess.release()\n",
+			New:      "",
+		},
+		secregEntry{
+			ID:       "egress-mcp-request-budget",
+			Criteria: []string{"21.9"},
+			Tests:    []string{"TestMCPRequestBudget", "TestProp37MCPBudget"},
+			File:     secregPackage + "/mcp_client.go",
+			Old:      "if n >= mcpRequestBudget {",
+			New:      "if n >= mcpRequestBudget*100 {",
+		},
+		secregEntry{
+			ID:       "egress-mcp-budget-counts-initialize",
+			Criteria: []string{"21.9"},
+			Tests:    []string{"TestMCPBudgetCountsInitialize", "TestMCPRequestBudget"},
+			File:     secregPackage + "/mcp_client.go",
+			Old: "\tif !sess.spend() {\n" +
+				"\t\treturn \"\", \"\", 0, mcpFail(http.StatusForbidden, reasonMCPBudget)\n",
+			New: "\tif false {\n" +
+				"\t\treturn \"\", \"\", 0, mcpFail(http.StatusForbidden, reasonMCPBudget)\n",
+		},
+		secregEntry{
+			ID:       "egress-mcp-sends-only-built-methods",
+			Criteria: []string{"22.1"},
+			Tests:    []string{"TestMCPRefusals", "TestProp39MCPProvenance"},
+			File:     secregPackage + "/mcp.go",
+			Old:      "\t\tg.rpcError(w, http.StatusOK, server, id, rpcMethodNotFound, \"method not found\", reasonMCPUnknownMethod)\n",
+			New: "\t\tif reply, ok := g.upstreamCall(w, r, sess, method, obj[\"params\"]); ok {\n" +
+				"\t\t\tg.rpcAnswer(w, server, jsonrpcMessage{JSONRPC: \"2.0\", ID: id, Result: reply.Result, Error: reply.Error})\n" +
+				"\t\t}\n",
+		},
+		secregEntry{
+			ID:       "egress-mcp-error-has-no-arguments",
+			Criteria: []string{"22.2"},
+			Tests:    []string{"TestMCPToolsCall", "TestProp39MCPProvenance"},
+			File:     secregPackage + "/mcp_tools.go",
+			Old:      "\"invalid params\", reasonMCPArguments)",
+			New:      "\"invalid params: \"+string(args), reasonMCPArguments)",
+		},
+	)
+}
