@@ -1,0 +1,1140 @@
+{
+  "pbtResults": {
+    "2.4 Write property test for mapped addresses in `internal/egress/prop_ispublic_mapped_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796135039328
+    },
+    "2.5 Write property test for the Control hook in `internal/egress/prop_safedial_control_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796135723932
+    },
+    "2.3 Write property test for the CIDR model in `internal/egress/prop_ispublic_model_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220762346
+    },
+    "3.6 Write property test for dispatch fall-through in `internal/egress/prop_dispatch_fallthrough_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220762346
+    },
+    "5.7 Write property test for host admission in `internal/egress/prop_admission_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220762346
+    },
+    "5.8 Write property test for the tunnel in `internal/egress/prop_tunnel_roundtrip_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220762346
+    },
+    "5.9 Write property test for plain-HTTP headers in `internal/egress/prop_http_headers_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220762346
+    },
+    "6.3 Write property test for single-flight in `internal/egress/prop_secret_singleflight_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221062553
+    },
+    "6.4 Write property test for failure caching in `internal/egress/prop_secret_failure_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221062553
+    },
+    "6.5 Write property test for the reference grammar in `internal/egress/prop_credential_grammar_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221062553
+    },
+    "7.7 Write property test for Factotum routing in `internal/egress/prop_factotum_routing_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237906323
+    },
+    "7.8 Write property test for methods in `internal/egress/prop_factotum_methods_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238098118
+    },
+    "7.9 Write property test for override headers in `internal/egress/prop_override_header_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238098118
+    },
+    "7.10 Write property test for override parameters in `internal/egress/prop_override_query_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238098118
+    },
+    "7.11 Write property test for path restrictions in `internal/egress/prop_path_restriction_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238098119
+    },
+    "7.12 Write property test for bad secrets in `internal/egress/prop_secret_reject_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238264849
+    },
+    "7.13 Write property test for Factotum headers in `internal/egress/prop_factotum_headers_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238264850
+    },
+    "7.14 Write property test for redaction in `internal/egress/prop_redaction_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238264850
+    },
+    "9.7 Write property test for server-name dispatch in `internal/egress/prop_mcp_server_name_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796239559899
+    },
+    "9.8 Write property test for body size in `internal/egress/prop_mcp_body_size_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796239559899
+    },
+    "9.13 Write property test for `tools/list` in `internal/egress/prop_mcp_tools_list_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796239651228
+    },
+    "9.14 Write property test for `tools/call` parameters in `internal/egress/prop_mcp_tools_call_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796239702423
+    },
+    "9.15 Write property test for upstream headers in `internal/egress/prop_mcp_headers_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796240197797
+    },
+    "9.16 Write property test for SSE reading in `internal/egress/prop_mcp_sse_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796240197797
+    },
+    "9.17 Write property test for concurrency in `internal/egress/prop_mcp_concurrency_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796240538532
+    },
+    "9.18 Write property test for the budget in `internal/egress/prop_mcp_budget_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796240538533
+    },
+    "9.20 Write property test for provenance in `internal/egress/prop_mcp_provenance_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796240575883
+    },
+    "11.11 Write property test for admission in `internal/egress/prop_pkg_admission_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264560702
+    },
+    "11.12 Write property test for registry headers in `internal/egress/prop_pkg_headers_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264560703
+    },
+    "11.14 Write property test for redirects in `internal/egress/prop_pkg_redirect_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264681545
+    },
+    "11.15 Write property test for rewrite idempotence in `internal/egress/prop_pkg_rewrite_idempotent_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264750720
+    },
+    "11.16 Write property test for rewrite round trip in `internal/egress/prop_pkg_rewrite_roundtrip_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264750721
+    },
+    "11.18 Write property test for the size cap in `internal/egress/prop_pkg_size_cap_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264950614
+    },
+    "11.19 Write property test for truncation in `internal/egress/prop_pkg_truncation_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264950616
+    },
+    "11.20 Write property test for file names in `internal/egress/prop_pkg_cache_names_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796265028403
+    },
+    "11.21 Write property test for entry validity in `internal/egress/prop_pkg_cache_validity_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796265028404
+    },
+    "11.22 Write property test for eviction in `internal/egress/prop_pkg_eviction_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796266505870
+    },
+    "11.23 Write property test for concurrent cache access in `internal/egress/prop_pkg_cache_concurrent_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796266505870
+    },
+    "13.3 Write property test for the zero Config in `internal/egress/prop_zero_config_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267051982
+    },
+    "13.4 Write property test for the halt gate in `internal/egress/prop_halt_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267051982
+    },
+    "13.5 Write property test for concurrent callbacks in `internal/egress/prop_concurrent_callbacks_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267238846
+    },
+    "13.6 Write property test for Event truncation in `internal/egress/prop_event_truncation_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267340745
+    },
+    "13.7 Write property test for leaked content in `internal/egress/prop_no_sensitive_content_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267458395
+    },
+    "13.8 Write property test for secret sinks in `internal/egress/prop_secret_sinks_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267533241
+    },
+    "9.9 Write property test for the envelope in `internal/egress/prop_mcp_envelope_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796272016467
+    },
+    "9.10 Write property test for unknown methods in `internal/egress/prop_mcp_unknown_method_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796272016467
+    },
+    "9.11 Write property test for version negotiation in `internal/egress/prop_mcp_version_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796272016467
+    },
+    "9.12 Write property test for bootstrap in `internal/egress/prop_mcp_bootstrap_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796272016468
+    },
+    "9.19 Write property test for upstream statuses in `internal/egress/prop_mcp_upstream_status_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796272016468
+    },
+    "11.13 Write property test for re-encoding in `internal/egress/prop_pkg_reencode_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796272016468
+    },
+    "11.17 Write property test for metadata slots in `internal/egress/prop_pkg_meta_slots_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796272016469
+    },
+    "13.9 Write property test for construction in `internal/egress/prop_new_total_test.go`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796272016469
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `internal/egress/limits.go` with the package limits and their test seams": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392516
+      },
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132413083
+      },
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132458131
+      }
+    ],
+    "1.2 Create `internal/egress/main_test.go` and `internal/egress/purity_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392521
+      },
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132468699
+      },
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796133169239
+      }
+    ],
+    "1.3 Write `internal/egress/limits_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392526
+      },
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132468710
+      },
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796133169270
+      }
+    ],
+    "2.1 Implement `internal/egress/dial.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392530
+      },
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132468979
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796134801137
+      }
+    ],
+    "2.2 Write address and SafeDial tests in `internal/egress/dial_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392533
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796134810351
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796135337162
+      }
+    ],
+    "2.3 Write property test for the CIDR model in `internal/egress/prop_ispublic_model_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392536
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796134810481
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796135337364
+      }
+    ],
+    "2.4 Write property test for mapped addresses in `internal/egress/prop_ispublic_mapped_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392539
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796134811267
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796135338420
+      }
+    ],
+    "2.5 Write property test for the Control hook in `internal/egress/prop_safedial_control_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392543
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796135349641
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796135738756
+      }
+    ],
+    "3.1 Implement `internal/egress/events.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392546
+      },
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132469984
+      },
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796133169831
+      }
+    ],
+    "3.2 Implement `internal/egress/egress.go` and the five branch files as fail-closed stubs": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392549
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796134812011
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796135339310
+      }
+    ],
+    "3.3 Write the shared test support in `internal/egress/helpers_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392551
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796135743945
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137080081
+      }
+    ],
+    "3.4 Write Handler core tests in `internal/egress/egress_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392554
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137085202
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137772381
+      }
+    ],
+    "3.5 Write the exported-surface test in `internal/egress/surface_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392557
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137085478
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137773445
+      }
+    ],
+    "3.6 Write property test for dispatch fall-through in `internal/egress/prop_dispatch_fallthrough_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392559
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137086345
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137774314
+      }
+    ],
+    "4. Checkpoint: foundation passes": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392562
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137783107
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137847386
+      }
+    ],
+    "5.1 Implement the host classifier in `internal/egress/hostmatch.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392564
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137859274
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796138123136
+      }
+    ],
+    "5.2 Implement `CONNECT` in `internal/egress/connect.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392566
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796138130029
+      }
+    ],
+    "5.3 Implement plain HTTP proxying in `internal/egress/httpproxy.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392569
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796138130120
+      }
+    ],
+    "5.4 Write classifier tests in `internal/egress/hostmatch_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392571
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796138131226
+      }
+    ],
+    "5.5 Write `CONNECT` tests in `internal/egress/connect_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392573
+      }
+    ],
+    "5.6 Write plain-HTTP tests in `internal/egress/httpproxy_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392575
+      }
+    ],
+    "5.7 Write property test for host admission in `internal/egress/prop_admission_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392577
+      }
+    ],
+    "5.8 Write property test for the tunnel in `internal/egress/prop_tunnel_roundtrip_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392580
+      }
+    ],
+    "5.9 Write property test for plain-HTTP headers in `internal/egress/prop_http_headers_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392582
+      }
+    ],
+    "6.1 Implement `internal/egress/secret.go` and add the `secrets` field to `handler`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392584
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137859491
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796138123322
+      }
+    ],
+    "6.2 Write secret tests in `internal/egress/secret_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392586
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796138132100
+      }
+    ],
+    "6.3 Write property test for single-flight in `internal/egress/prop_secret_singleflight_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392588
+      }
+    ],
+    "6.4 Write property test for failure caching in `internal/egress/prop_secret_failure_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392590
+      }
+    ],
+    "6.5 Write property test for the reference grammar in `internal/egress/prop_credential_grammar_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392592
+      }
+    ],
+    "7.1 Implement `internal/egress/redact.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392594
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137860255
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796138123368
+      }
+    ],
+    "7.2 Implement `internal/egress/factotum_proxy.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392596
+      },
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796138132884
+      }
+    ],
+    "7.3 Implement `internal/egress/factotum.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392598
+      }
+    ],
+    "7.4 Write Factotum check tests in `internal/egress/factotum_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392600
+      }
+    ],
+    "7.5 Write Factotum forwarding tests in `internal/egress/factotum_proxy_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392602
+      }
+    ],
+    "7.6 Write redaction tests in `internal/egress/redact_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392604
+      }
+    ],
+    "7.7 Write property test for Factotum routing in `internal/egress/prop_factotum_routing_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392606
+      }
+    ],
+    "7.8 Write property test for methods in `internal/egress/prop_factotum_methods_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392608
+      }
+    ],
+    "7.9 Write property test for override headers in `internal/egress/prop_override_header_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392611
+      }
+    ],
+    "7.10 Write property test for override parameters in `internal/egress/prop_override_query_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392613
+      }
+    ],
+    "7.11 Write property test for path restrictions in `internal/egress/prop_path_restriction_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392615
+      }
+    ],
+    "7.12 Write property test for bad secrets in `internal/egress/prop_secret_reject_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392616
+      }
+    ],
+    "7.13 Write property test for Factotum headers in `internal/egress/prop_factotum_headers_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392618
+      }
+    ],
+    "7.14 Write property test for redaction in `internal/egress/prop_redaction_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392621
+      }
+    ],
+    "7.15 Write `FuzzMethodOverride` in `internal/egress/fuzz_override_test.go` with its seed corpus": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392623
+      }
+    ],
+    "8. Checkpoint: CONNECT, plain HTTP, secrets and Factotum pass": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392624
+      }
+    ],
+    "9.1 Implement the upstream client in `internal/egress/mcp_client.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392626
+      }
+    ],
+    "9.2 Implement `internal/egress/mcp_tools.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392628
+      }
+    ],
+    "9.3 Implement `internal/egress/mcp.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392631
+      }
+    ],
+    "9.4 Write the MCP mock server in `internal/egress/mcp_helpers_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392632
+      }
+    ],
+    "9.5 Write gateway tests in `internal/egress/mcp_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392634
+      }
+    ],
+    "9.6 Write upstream client tests in `internal/egress/mcp_client_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392636
+      }
+    ],
+    "9.7 Write property test for server-name dispatch in `internal/egress/prop_mcp_server_name_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392638
+      }
+    ],
+    "9.8 Write property test for body size in `internal/egress/prop_mcp_body_size_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392641
+      }
+    ],
+    "9.13 Write property test for `tools/list` in `internal/egress/prop_mcp_tools_list_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392643
+      }
+    ],
+    "9.14 Write property test for `tools/call` parameters in `internal/egress/prop_mcp_tools_call_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392645
+      }
+    ],
+    "9.15 Write property test for upstream headers in `internal/egress/prop_mcp_headers_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392647
+      }
+    ],
+    "9.16 Write property test for SSE reading in `internal/egress/prop_mcp_sse_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392649
+      }
+    ],
+    "9.17 Write property test for concurrency in `internal/egress/prop_mcp_concurrency_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392651
+      }
+    ],
+    "9.18 Write property test for the budget in `internal/egress/prop_mcp_budget_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392653
+      }
+    ],
+    "9.20 Write property test for provenance in `internal/egress/prop_mcp_provenance_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392655
+      }
+    ],
+    "9.21 Write `FuzzMCPDecode` in `internal/egress/fuzz_mcp_test.go` with its seed corpus": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392657
+      }
+    ],
+    "10. Checkpoint: MCP gateway passes": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392659
+      }
+    ],
+    "11.1 Implement `internal/egress/pkgmatch.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392661
+      }
+    ],
+    "11.2 Implement `internal/egress/pkgstore.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392664
+      }
+    ],
+    "11.3 Implement `internal/egress/pkgrewrite.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392666
+      }
+    ],
+    "11.4 Implement `internal/egress/pkgproxy.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392668
+      }
+    ],
+    "11.5 Implement `internal/egress/pkgstream.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392670
+      }
+    ],
+    "11.6 Write admission and shared helpers in `internal/egress/pkgmatch_test.go` and `internal/egress/pkg_helpers_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392672
+      }
+    ],
+    "11.7 Write rewrite tests in `internal/egress/pkgrewrite_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392674
+      }
+    ],
+    "11.8 Write proxy tests in `internal/egress/pkgproxy_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392676
+      }
+    ],
+    "11.9 Write store tests in `internal/egress/pkgstore_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392678
+      }
+    ],
+    "11.10 Write streaming tests in `internal/egress/pkgstream_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392680
+      }
+    ],
+    "11.11 Write property test for admission in `internal/egress/prop_pkg_admission_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392682
+      }
+    ],
+    "11.12 Write property test for registry headers in `internal/egress/prop_pkg_headers_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392684
+      }
+    ],
+    "11.14 Write property test for redirects in `internal/egress/prop_pkg_redirect_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392686
+      }
+    ],
+    "11.15 Write property test for rewrite idempotence in `internal/egress/prop_pkg_rewrite_idempotent_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392688
+      }
+    ],
+    "11.16 Write property test for rewrite round trip in `internal/egress/prop_pkg_rewrite_roundtrip_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392690
+      }
+    ],
+    "11.18 Write property test for the size cap in `internal/egress/prop_pkg_size_cap_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392692
+      }
+    ],
+    "11.19 Write property test for truncation in `internal/egress/prop_pkg_truncation_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392694
+      }
+    ],
+    "11.20 Write property test for file names in `internal/egress/prop_pkg_cache_names_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392696
+      }
+    ],
+    "11.21 Write property test for entry validity in `internal/egress/prop_pkg_cache_validity_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392698
+      }
+    ],
+    "11.22 Write property test for eviction in `internal/egress/prop_pkg_eviction_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392700
+      }
+    ],
+    "11.23 Write property test for concurrent cache access in `internal/egress/prop_pkg_cache_concurrent_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392702
+      }
+    ],
+    "11.24 Write `FuzzPkgPath` in `internal/egress/fuzz_pkgpath_test.go` with its seed corpus": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392704
+      }
+    ],
+    "12. Checkpoint: package cache passes": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392706
+      }
+    ],
+    "13.1 Write the source-scan tests in `internal/egress/scan_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392709
+      }
+    ],
+    "13.2 Write integration checks in `internal/egress/integration_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392711
+      }
+    ],
+    "13.3 Write property test for the zero Config in `internal/egress/prop_zero_config_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392713
+      }
+    ],
+    "13.4 Write property test for the halt gate in `internal/egress/prop_halt_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392715
+      }
+    ],
+    "13.5 Write property test for concurrent callbacks in `internal/egress/prop_concurrent_callbacks_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392717
+      }
+    ],
+    "13.6 Write property test for Event truncation in `internal/egress/prop_event_truncation_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392719
+      }
+    ],
+    "13.7 Write property test for leaked content in `internal/egress/prop_no_sensitive_content_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392721
+      }
+    ],
+    "13.8 Write property test for secret sinks in `internal/egress/prop_secret_sinks_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392724
+      }
+    ],
+    "14. Checkpoint: cross-cutting checks pass": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392726
+      }
+    ],
+    "15.1 Write the register harness in `internal/egress/mutation_register_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392728
+      }
+    ],
+    "15.2 Write the core entries in `internal/egress/mutation_entries_core_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392730
+      }
+    ],
+    "15.3 Write the Factotum entries in `internal/egress/mutation_entries_factotum_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392732
+      }
+    ],
+    "15.4 Write the MCP entries in `internal/egress/mutation_entries_mcp_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392734
+      }
+    ],
+    "15.5 Write the package cache entries in `internal/egress/mutation_entries_pkg_test.go`": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392736
+      }
+    ],
+    "16. Final checkpoint: full verification": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796132392738
+      }
+    ],
+    "1. Package skeleton, limits and test isolation": [
+      {
+        "executionId": "72c83dd6-39e1-4d2b-b58f-ba8657c029fa",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796133169318
+      }
+    ],
+    "2. SafeDial and address rules": [
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796135738797
+      }
+    ],
+    "3. Handler core: Config, Event, halt gate and dispatch": [
+      {
+        "executionId": "8a50d5b1-97b7-4e34-99a0-a13cd630f4f2",
+        "chatSessionId": "sess_dbd8f786-dd2d-4976-9124-3164a53e53bd",
+        "timestamp": 1796137774324
+      }
+    ]
+  }
+}

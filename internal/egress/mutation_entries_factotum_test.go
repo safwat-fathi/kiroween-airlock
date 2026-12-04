@@ -1,0 +1,227 @@
+package egress
+
+// init adds the register entries for requirement 11 to 16: Factotum routing, secrets, credential injection and redaction.
+// See mutation_register_test.go for the format and the rules.
+func init() {
+	secregEntries = append(secregEntries,
+		secregEntry{
+			ID:       "egress-factotum-dot-segments-refused",
+			Criteria: []string{"11.3"},
+			Tests:    []string{"TestHasDotSegment", "TestFactotumRefusals"},
+			File:     secregPackage + "/factotum.go",
+			Old:      "\t\tif seg == \".\" || seg == \"..\" {",
+			New:      "\t\tif seg == \".\" {",
+		},
+		secregEntry{
+			ID:       "egress-factotum-upstream-host-only",
+			Criteria: []string{"11.4"},
+			Tests:    []string{"TestFactotumHostHeader", "TestFactotumInjectsCredential"},
+			File:     secregPackage + "/factotum_proxy.go",
+			Old:      "\t\t\tout.URL.Host = job.upstream.Host\n",
+			New:      "\t\t\tout.URL.Host = pr.In.Host\n",
+		},
+		secregEntry{
+			ID:       "egress-factotum-query-is-forwarded-unchanged",
+			Criteria: []string{"11.4"},
+			Tests:    []string{"TestFactotumQueryIsForwardedUnchanged"},
+			File:     secregPackage + "/factotum_proxy.go",
+			Old:      "\t\t\tout.URL.RawQuery = pr.In.URL.RawQuery\n",
+			New:      "\t\t\tout.URL.RawQuery = \"\"\n",
+		},
+		secregEntry{
+			ID:       "egress-factotum-methods",
+			Criteria: []string{"12.1"},
+			Tests:    []string{"TestFactotumRefusals"},
+			File:     secregPackage + "/factotum.go",
+			Old:      "case http.MethodGet, http.MethodHead, http.MethodPost:",
+			New:      "case http.MethodGet, http.MethodHead, http.MethodPost, http.MethodDelete:",
+		},
+		secregEntry{
+			ID:       "egress-factotum-override-header-names",
+			Criteria: []string{"12.2"},
+			Tests:    []string{"TestIsMethodOverrideHeader", "TestFactotumRefusals"},
+			File:     secregPackage + "/factotum.go",
+			Old:      " || n == \"x-http-method\" || n == \"x-method\"",
+			New:      " || n == \"x-http-method\"",
+		},
+		secregEntry{
+			ID:       "egress-factotum-override-header-underscores",
+			Criteria: []string{"12.2"},
+			Tests:    []string{"TestIsMethodOverrideHeader"},
+			File:     secregPackage + "/factotum.go",
+			Old:      "strings.ReplaceAll(asciiLower(name), \"_\", \"-\")",
+			New:      "asciiLower(name)",
+		},
+		secregEntry{
+			ID:       "egress-factotum-override-param-names",
+			Criteria: []string{"12.3"},
+			Tests:    []string{"TestScanQuery", "TestFactotumRefusals"},
+			File:     secregPackage + "/factotum.go",
+			Old:      "return k == \"_method\" || k == \"$httpmethod\"",
+			New:      "return k == \"_method\"",
+		},
+		secregEntry{
+			ID:       "egress-factotum-override-param-unescaped-key",
+			Criteria: []string{"12.3"},
+			Tests:    []string{"TestScanQuery", "TestFactotumRefusals"},
+			File:     secregPackage + "/factotum.go",
+			Old:      "if isMethodOverrideKey(unescapedKey) {",
+			New:      "if isMethodOverrideKey(unescapedKey) && false {",
+		},
+		secregEntry{
+			ID:       "egress-factotum-query-must-unescape",
+			Criteria: []string{"12.4"},
+			Tests:    []string{"TestScanQuery", "TestFactotumRefusals"},
+			File:     secregPackage + "/factotum.go",
+			Old:      "if kerr != nil || verr != nil {",
+			New:      "if kerr != nil || verr != nil && key == \"\" {",
+		},
+		secregEntry{
+			ID:       "egress-factotum-path-restriction",
+			Criteria: []string{"13.1"},
+			Tests:    []string{"TestFactotumPathRestriction", "TestPathAllowed"},
+			File:     secregPackage + "/factotum.go",
+			Old:      "if strings.HasPrefix(rest, p) {",
+			New:      "if strings.Contains(rest, p) {",
+		},
+		secregEntry{
+			ID:       "egress-secret-is-never-written-to-a-file",
+			Criteria: []string{"14.2"},
+			Tests:    []string{"TestSourceScans"},
+			File:     secregPackage + "/secret.go",
+			Old:      "\ts.value, s.ready = value, true\n",
+			New: "\ts.value, s.ready = value, true\n" +
+				"\t_ = os.WriteFile(os.TempDir()+\"/airlock-secret\", []byte(value), 0o600)\n",
+		},
+		secregEntry{
+			ID:       "egress-secret-failure-is-not-cached",
+			Criteria: []string{"14.4"},
+			Tests:    []string{"TestSecretCacheFailureIsRetried", "TestFactotumSecretFailures"},
+			File:     secregPackage + "/secret.go",
+			Old: "\tvalue, err := c.resolve(ctx, ref)\n" +
+				"\tif err != nil {\n",
+			New: "\tvalue, err := c.resolve(ctx, ref)\n" +
+				"\tif err != nil {\n" +
+				"\t\ts.ready = true\n",
+		},
+		secregEntry{
+			ID:       "egress-secret-control-bytes-rejected",
+			Criteria: []string{"14.5"},
+			Tests:    []string{"TestValidSecretValueEveryByte", "TestSecretCacheRefusesBadValues"},
+			File:     secregPackage + "/secret.go",
+			Old:      "if b := v[i]; b < 0x20 || b == 0x7f {",
+			New:      "if b := v[i]; b < 0x20 {",
+		},
+		secregEntry{
+			ID:       "egress-secret-empty-reference-refused",
+			Criteria: []string{"14.5"},
+			Tests:    []string{"TestSecretCacheEmptyReferenceCallsNothing", "TestFactotumEmptyCredential"},
+			File:     secregPackage + "/secret.go",
+			Old: "\tif ref == \"\" {\n" +
+				"\t\treturn \"\", errNoCredential\n",
+			New: "\tif ref == \"x\" {\n" +
+				"\t\treturn \"\", errNoCredential\n",
+		},
+		secregEntry{
+			ID:       "egress-secret-reference-grammar",
+			Criteria: []string{"14.8"},
+			Tests:    []string{"TestDefaultSecretMalformedReference", "TestProp23CredentialReferenceGrammarIsTotal"},
+			File:     secregPackage + "/secret.go",
+			Old:      "`\\Aenv:(AIRLOCK_[A-Z0-9_]{1,64})\\z`",
+			New:      "`\\Aenv:([A-Z0-9_]{1,64})\\z`",
+		},
+		secregEntry{
+			ID:       "egress-factotum-guest-credentials-stripped",
+			Criteria: []string{"15.1"},
+			Tests:    []string{"TestFactotumInjectsCredential", "TestFactotumCredentialHeaderCaseVariants"},
+			File:     secregPackage + "/factotum_proxy.go",
+			Old:      "if guestCredentialHeaders[lower] || strings.HasPrefix(lower, \"x-forwarded-\") || lower == authHeader {",
+			New:      "if strings.HasPrefix(lower, \"x-forwarded-\") || lower == authHeader {",
+		},
+		secregEntry{
+			ID:       "egress-factotum-guest-auth-header-stripped",
+			Criteria: []string{"15.1"},
+			Tests:    []string{"TestFactotumInjectsCredential", "TestFactotumCustomAuthHeader"},
+			File:     secregPackage + "/factotum_proxy.go",
+			Old:      "|| lower == authHeader {",
+			New:      "{",
+		},
+		secregEntry{
+			ID:       "egress-factotum-strip-before-inject",
+			Criteria: []string{"15.1"},
+			Tests:    []string{"TestFactotumInjectsCredential", "TestFactotumCustomAuthHeader"},
+			File:     secregPackage + "/factotum_proxy.go",
+			Old: "\t\t\tstripGuestCredentials(out.Header, job.route.AuthHeader)\n" +
+				"\t\t\tinjectCredential(out.Header, job.route, job.secret)\n",
+			New: "\t\t\tinjectCredential(out.Header, job.route, job.secret)\n" +
+				"\t\t\tstripGuestCredentials(out.Header, job.route.AuthHeader)\n",
+		},
+		secregEntry{
+			ID:       "egress-factotum-auth-scheme",
+			Criteria: []string{"15.2"},
+			Tests:    []string{"TestFactotumInjectsCredential", "TestFactotumCustomAuthHeader"},
+			File:     secregPackage + "/factotum_proxy.go",
+			Old:      "value = route.AuthScheme + \" \" + secret",
+			New:      "value = route.AuthScheme + secret",
+		},
+		secregEntry{
+			ID:       "egress-factotum-outgoing-host",
+			Criteria: []string{"15.3"},
+			Tests:    []string{"TestFactotumHostHeader"},
+			File:     secregPackage + "/factotum_proxy.go",
+			Old:      "\t\t\tout.Host = job.upstream.Host\n",
+			New:      "\t\t\tout.Host = pr.In.Host\n",
+		},
+		secregEntry{
+			ID:       "egress-factotum-redirect-is-relayed",
+			Criteria: []string{"15.5"},
+			Tests:    []string{"TestFactotumRelaysRedirect"},
+			File:     secregPackage + "/factotum_proxy.go",
+			Old:      "\t\t\treturn redactErrorBody(resp, job.secret, h.emit, h.phase, job.target)\n",
+			New: "\t\t\tif resp.StatusCode == http.StatusFound {\n" +
+				"\t\t\t\tresp.Header.Del(\"Location\")\n" +
+				"\t\t\t}\n" +
+				"\t\t\treturn redactErrorBody(resp, job.secret, h.emit, h.phase, job.target)\n",
+		},
+		secregEntry{
+			ID:       "egress-redaction-replaces-the-secret",
+			Criteria: []string{"16.1"},
+			Tests:    []string{"TestRedactErrorBody", "TestRedactSecretFunction"},
+			File:     secregPackage + "/redact.go",
+			Old:      "\t\tredacted = redactSecret(redacted, []byte(secret))\n",
+			New:      "\t\t_ = redactSecret(redacted, []byte(secret))\n",
+		},
+		secregEntry{
+			ID:       "egress-redaction-event-is-redacted",
+			Criteria: []string{"16.1"},
+			Tests:    []string{"TestRedactErrorBody", "TestFactotumRedactsUpstreamErrors"},
+			File:     secregPackage + "/redact.go",
+			Old:      "+ \": \" + string(redacted),",
+			New:      "+ \": \" + peek.String(),",
+		},
+		secregEntry{
+			ID:       "egress-redaction-peek-limit",
+			Criteria: []string{"16.1"},
+			Tests:    []string{"TestRedactReadsOnlyThePeek", "TestRedactErrorBody"},
+			File:     secregPackage + "/redact.go",
+			Old:      "int64(max(errorPeekLimit, 0))",
+			New:      "int64(max(errorPeekLimit*2, 0))",
+		},
+		secregEntry{
+			ID:       "egress-redaction-delivers-redacted-bytes",
+			Criteria: []string{"16.2"},
+			Tests:    []string{"TestRedactDeliversNoOriginalPeek", "TestRedactErrorBody"},
+			File:     secregPackage + "/redact.go",
+			Old:      "io.MultiReader(bytes.NewReader(redacted), rest)",
+			New:      "io.MultiReader(bytes.NewReader(peek.Bytes()), rest)",
+		},
+		secregEntry{
+			ID:       "egress-redaction-content-length",
+			Criteria: []string{"16.2"},
+			Tests:    []string{"TestRedactErrorBody", "TestFactotumRedactionOverHTTP"},
+			File:     secregPackage + "/redact.go",
+			Old:      "\tresp.Header.Del(\"Content-Length\")\n",
+			New:      "",
+		},
+	)
+}
