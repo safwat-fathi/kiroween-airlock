@@ -1,0 +1,730 @@
+{
+  "pbtResults": {
+    "5.3 Write property test for the PINS round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796135936132
+    },
+    "6.3 Write property test for Key_Name path safety": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220346632
+    },
+    "6.4 Write property test for index content-stream tamper": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220346632
+    },
+    "6.5 Write property test for index signature-stream tamper": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220346632
+    },
+    "6.6 Write property test for index truncation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220346632
+    },
+    "6.7 Write property test for the index record round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220346632
+    },
+    "7.3 Write property test for apk tamper": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220346632
+    },
+    "7.4 Write property test for apk truncation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220346632
+    },
+    "10.3 Write property test for the zboot wrap and unwrap round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221734141
+    },
+    "10.4 Write property test for zboot truncation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221734141
+    },
+    "10.7 Write property test for kernel-fetch idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221734141
+    },
+    "11.3 Write property test for minirootfs tamper": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238831323
+    },
+    "11.6 Write property test for dependency-resolution permutation invariance": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238831323
+    },
+    "11.11 Write property test for rootfs-assembly idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238831323
+    },
+    "13.1 Write property test for member-extraction confinement": {
+      "status": "passed",
+      "lastRunTimestamp": 1796239251076
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `image/pins/PINS`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739528
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131752148
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132155941
+      }
+    ],
+    "1.2 Create `image/pins/alpine-keys/`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739532
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131752157
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132155955
+      }
+    ],
+    "1.3 Create `image/pins/agent/` (`package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739535
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131752708
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132156891
+      }
+    ],
+    "1.4 Create `image/pins/opencode/` (`package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739538
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131753758
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132157686
+      }
+    ],
+    "1.5 Create the benchmark fixture `testdata/bench/` (`package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739542
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131754543
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132158595
+      }
+    ],
+    "1.6 Write `image/test_static.py` (data checks)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739544
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132979913
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135435802
+      }
+    ],
+    "2.1 Write `image/build-initramfs.sh`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739548
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132166142
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132861744
+      }
+    ],
+    "2.2 Write `image/test_build_initramfs.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739551
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132979924
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135436057
+      }
+    ],
+    "3.1 Write `image/fetch-pnpm.sh`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739553
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132166940
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132861764
+      }
+    ],
+    "3.2 Write `image/test_fetch_pnpm.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739555
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132979936
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135437288
+      }
+    ],
+    "4.1 Write `image/stage-agent.sh`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739557
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132167740
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132969755
+      }
+    ],
+    "4.2 Write `image/stage-opencode.sh`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739560
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132168537
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132861783
+      }
+    ],
+    "4.3 Write `image/test_stage_agents.py` (stager tests)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739562
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132980523
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135438266
+      }
+    ],
+    "5.1 Write the core of `image/alpine.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739564
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132169292
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132862435
+      }
+    ],
+    "5.2 Create `image/test_alpine.py` with the shared harness and the PINS and helper tests": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739566
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796132981417
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135439077
+      }
+    ],
+    "5.3 Write property test for the PINS round trip": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739568
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135866546
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796136446474
+      }
+    ],
+    "5.4 Add download and cache to `image/alpine.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739570
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135451739
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135862548
+      }
+    ],
+    "5.5 Write download and cache tests in `image/test_alpine.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739572
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796136451195
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796137152095
+      }
+    ],
+    "6.1 Add index verification and parsing to `image/alpine.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739575
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135866572
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796136447238
+      }
+    ],
+    "6.2 Write index verification and parsing tests in `image/test_alpine.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739577
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796137157251
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796138287608
+      }
+    ],
+    "6.3 Write property test for Key_Name path safety": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739578
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796138294164
+      }
+    ],
+    "6.4 Write property test for index content-stream tamper": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739580
+      }
+    ],
+    "6.5 Write property test for index signature-stream tamper": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739582
+      }
+    ],
+    "6.6 Write property test for index truncation": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739583
+      }
+    ],
+    "6.7 Write property test for the index record round trip": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739585
+      }
+    ],
+    "7.1 Add apk verification to `image/alpine.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739587
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796136451203
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796137152749
+      }
+    ],
+    "7.2 Write apk verification tests in `image/test_alpine.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739589
+      }
+    ],
+    "7.3 Write property test for apk tamper": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739591
+      }
+    ],
+    "7.4 Write property test for apk truncation": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739593
+      }
+    ],
+    "8.1 Add `Member`, `extract_member` and tar conversion to `image/alpine.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739596
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796137157265
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796138288720
+      }
+    ],
+    "8.2 Create `image/test_extract_member.py` with the member extraction tests": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739599
+      },
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796138294172
+      }
+    ],
+    "9. Checkpoint - Alpine_Module layer": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739600
+      }
+    ],
+    "10.1 Create `image/fetch-kernel.py` with the zboot unwrap": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739602
+      }
+    ],
+    "10.2 Create `image/test_fetch_kernel.py` with the zboot example tests": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739603
+      }
+    ],
+    "10.3 Write property test for the zboot wrap and unwrap round trip": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739605
+      }
+    ],
+    "10.4 Write property test for zboot truncation": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739606
+      }
+    ],
+    "10.5 Complete `image/fetch-kernel.py` (CLI, fetch, extract, swap)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739608
+      }
+    ],
+    "10.6 Write Kernel_Fetcher flow tests in `image/test_fetch_kernel.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739609
+      }
+    ],
+    "10.7 Write property test for kernel-fetch idempotence": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739610
+      }
+    ],
+    "11.1 Create `image/build-rootfs.py` with options, toolchain check and minirootfs check": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739612
+      }
+    ],
+    "11.2 Create `image/test_build_rootfs.py` with option and minirootfs tests": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739613
+      }
+    ],
+    "11.3 Write property test for minirootfs tamper": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739615
+      }
+    ],
+    "11.4 Add dependency resolution to `image/build-rootfs.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739617
+      }
+    ],
+    "11.5 Write resolver tests in `image/test_build_rootfs.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739618
+      }
+    ],
+    "11.6 Write property test for dependency-resolution permutation invariance": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739620
+      }
+    ],
+    "11.7 Add tree assembly to `image/build-rootfs.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739621
+      }
+    ],
+    "11.8 Add the overlay copy to `image/build-rootfs.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739622
+      }
+    ],
+    "11.9 Add image creation and the full run to `image/build-rootfs.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739624
+      }
+    ],
+    "11.10 Write assembly tests in `image/test_build_rootfs.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739626
+      }
+    ],
+    "11.11 Write property test for rootfs-assembly idempotence": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739628
+      }
+    ],
+    "11.12 Write overlay and image tests in `image/test_build_rootfs.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739629
+      }
+    ],
+    "12.1 Write `image/bench.sh`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739631
+      }
+    ],
+    "12.2 Add Bench_Script tests to `image/test_stage_agents.py`": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739632
+      }
+    ],
+    "13.1 Write property test for member-extraction confinement": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739634
+      }
+    ],
+    "13.2 Extend `image/test_static.py` with script and test lints": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739636
+      }
+    ],
+    "13.3 Create `image/test_mutations.py` (rule register and mutation run)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739638
+      }
+    ],
+    "14. Checkpoint - Offline suite and repository guards": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796131739639
+      }
+    ],
+    "1. Pinned inputs, lockfiles and fixtures": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135435809
+      }
+    ],
+    "2. Initramfs_Builder (`image/build-initramfs.sh`)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135436065
+      }
+    ],
+    "3. Pnpm_Fetcher (`image/fetch-pnpm.sh`)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135437294
+      }
+    ],
+    "4. Agent_Stagers (`image/stage-agent.sh`, `image/stage-opencode.sh`)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796135438271
+      }
+    ],
+    "5. Alpine_Module core: pins, helpers and download (`image/alpine.py`)": [
+      {
+        "executionId": "e4f0aa95-be9f-4a15-8cd0-5017f3b42832",
+        "chatSessionId": "sess_a1e90f67-76b7-4c35-bb4f-9b4f19902ecb",
+        "timestamp": 1796137152102
+      }
+    ]
+  }
+}
