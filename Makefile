@@ -5,7 +5,7 @@ DATA ?= $(HOME)/.local/share/airlock
 SIZE_GB ?= 6
 PKGS ?= git ripgrep bash grep findutils diffutils nodejs npm python3 py3-pip composer php85-dom php85-xml php85-simplexml php85-xmlwriter php85-tokenizer php85-fileinfo php85-ctype php85-pdo php85-session php85-intl
 
-.PHONY: airlock init initramfs rootfs agent-stage opencode-stage install test
+.PHONY: airlock init kernel initramfs rootfs agent-stage opencode-stage install test
 
 airlock:
 	mkdir -p bin
@@ -16,7 +16,11 @@ init:
 	mkdir -p image/cache
 	GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -o image/cache/init ./cmd/airlock-init
 
-initramfs: init
+kernel:
+	mkdir -p image/cache
+	python3 image/fetch-kernel.py
+
+initramfs: init kernel
 	sh image/build-initramfs.sh
 
 opencode-stage:
@@ -26,7 +30,6 @@ agent-stage: opencode-stage
 	sh image/stage-agent.sh
 
 rootfs: initramfs
-	python3 image/fetch-kernel.py
 	sh image/fetch-pnpm.sh
 	python3 image/build-rootfs.py \
 		--size-gb $(SIZE_GB) \
